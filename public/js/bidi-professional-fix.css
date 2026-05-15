@@ -1,0 +1,68 @@
+
+/* PROFESSIONAL RTL/LTR BIDI FIX */
+html[dir="rtl"] {
+  direction: rtl !important;
+}
+
+html[dir="ltr"] {
+  direction: ltr !important;
+}
+
+html[dir="rtl"] body {
+  direction: rtl !important;
+}
+
+html[dir="ltr"] body {
+  direction: ltr !important;
+}
+
+/* מונע אותיות הפוכות / טקסט שבור */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] p,
+html[dir="rtl"] span,
+html[dir="rtl"] label,
+html[dir="rtl"] button,
+html[dir="rtl"] a,
+html[dir="rtl"] div {
+  unicode-bidi: plaintext !important;
+}
+
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] p,
+html[dir="ltr"] span,
+html[dir="ltr"] label,
+html[dir="ltr"] button,
+html[dir="ltr"] a,
+html[dir="ltr"] div {
+  unicode-bidi: plaintext !important;
+}
+
+/* טפסים */
+input,
+textarea,
+select {
+  unicode-bidi: plaintext !important;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+html[dir="ltr"] input,
+html[dir="ltr"] textarea,
+html[dir="ltr"] select {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* מונע טקסטים קטנים שנתקעו בצד */
+.bidi-broken-text-hidden {
+  display: none !important;
+}

@@ -1,0 +1,61 @@
+
+/* SIDEBAR RTL/LTR FIX */
+html[dir="rtl"] .sidebar,
+html[dir="rtl"] .sidebar *,
+html[dir="rtl"] aside,
+html[dir="rtl"] aside *,
+html[dir="rtl"] nav,
+html[dir="rtl"] nav * {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+html[dir="ltr"] .sidebar,
+html[dir="ltr"] .sidebar *,
+html[dir="ltr"] aside,
+html[dir="ltr"] aside *,
+html[dir="ltr"] nav,
+html[dir="ltr"] nav * {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+html[dir="rtl"] .nav-item,
+html[dir="rtl"] .menu-item,
+html[dir="rtl"] .sidebar a,
+html[dir="rtl"] aside a,
+html[dir="rtl"] nav a,
+html[dir="rtl"] .logout,
+html[dir="rtl"] button {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+html[dir="ltr"] .nav-item,
+html[dir="ltr"] .menu-item,
+html[dir="ltr"] .sidebar a,
+html[dir="ltr"] aside a,
+html[dir="ltr"] nav a,
+html[dir="ltr"] .logout,
+html[dir="ltr"] button {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* מונע בריחת טקסט החוצה */
+.sidebar,
+aside,
+nav {
+  overflow-x: hidden !important;
+}
+
+.sidebar a,
+aside a,
+nav a,
+.sidebar button,
+aside button,
+nav button {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}

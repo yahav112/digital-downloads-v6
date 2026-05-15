@@ -1,0 +1,17 @@
+
+/* Fix broken text fragments on rights-holder-report page only */
+
+body.rights-holder-report-page{
+  overflow-x:hidden !important;
+}
+
+/* hide tiny floating broken rtl/ltr artifacts */
+body.rights-holder-report-page .floating-text,
+body.rights-holder-report-page .broken-text,
+body.rights-holder-report-page .rtl-debug,
+body.rights-holder-report-page .language-fragment{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}

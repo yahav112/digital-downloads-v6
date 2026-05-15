@@ -1,0 +1,13 @@
+
+body.admin-english-clean-page{
+  overflow-x:hidden !important;
+}
+body.admin-english-clean-page .floating-text,
+body.admin-english-clean-page .broken-text,
+body.admin-english-clean-page .rtl-debug,
+body.admin-english-clean-page .language-fragment{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}

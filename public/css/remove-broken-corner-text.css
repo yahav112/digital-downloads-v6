@@ -1,0 +1,42 @@
+
+/* Remove broken floating texts in corners */
+
+html,
+body{
+  overflow-x:hidden !important;
+}
+
+body *{
+  box-sizing:border-box !important;
+}
+
+/* Hide broken floating rtl/ltr text artifacts */
+body > span:empty,
+body > div:empty{
+  display:none !important;
+}
+
+div[style*="position: absolute"],
+span[style*="position: absolute"]{
+  max-width:100% !important;
+}
+
+/* remove tiny broken text objects in corners */
+body > div,
+body > span{
+  word-break:break-word !important;
+}
+
+.floating-text,
+.absolute-text,
+.broken-text,
+.debug-text{
+  display:none !important;
+}
+
+/* Prevent clipped language fragments */
+h1,h2,h3,h4,h5,h6,p,span,div,label,a{
+  overflow:visible !important;
+  text-overflow:unset !important;
+  white-space:normal !important;
+}

@@ -1,0 +1,438 @@
+
+(function () {
+  const dictionary = {
+    en: {
+      "חנות הורדות": "Download Store",
+      "חנות מוצרים": "Product Store",
+      "רכוש עכשיו": "Buy Now",
+      "הורד עכשיו": "Download Now",
+      "הורדה": "Download",
+      "תשלום": "Payment",
+      "תשלום בדיקה": "Test Payment",
+      "מחיר": "Price",
+      "צריך לשלם קודם": "Payment required first",
+      "אין גישה. צריך לשלם קודם.": "Access denied. Payment is required first.",
+      "התשלום אושר. ההורדה נפתחה.": "Payment approved. Download unlocked.",
+      "ל בקרה": "Dashboard",
+      "חזרה לדשבורד": "Back to Dashboard",
+      "התחברות": "Login",
+      "הרשמה": "Register",
+      "התנתקות": "Logout",
+      "יציאה": "Logout",
+      "משתמשים": "Users",
+      "תשלומים": "Payments",
+      "מוצרים": "Products",
+      "דיוים": "Reports",
+      "דות כספיים": "Financial Reports",
+      "זכויות יוצרים": "Copyright",
+      "דיוי חברות": "Company Reports",
+      "דיו בעל זכויות / חברה": "Rights Holder / Company Report",
+      "דיו זכויות יוצרים": "Copyright Report",
+      "שם החברה": "Company Name",
+      "שם הנציג": "Representative Name",
+      "תפקיד הנציג": "Representative Role",
+      "אימייל עסקי": "Business Email",
+      "אתר החברה": "Company Website",
+      "דומיין רשמי": "Official Domain",
+      "שם המוצר / הקובץ המדו": "Reported Product / File Name",
+      "קישור למוצר באתר": "Product URL on the Site",
+      "סוג הזכות": "Rights Type",
+      "מסמכי הוכחת בעלות / ייצוג": "Proof of Ownership / Authorization Documents",
+      "פירוט הבקשה": "Request Details",
+      "חתימה / שם מלא": "Signature / Full Name",
+      "שלח דיו רשמי": "Submit Official Report",
+      "הדיו נשלח בהצלחה. נבדוק אותו בהקדם.": "The report was submitted successfully. We will review it soon.",
+      "שגיאה בשליחת הדיו": "Error submitting the report",
+      "חדש": "New",
+      "ממתין": "Pending",
+      "שולם": "Paid",
+      "מאושר": "Approved",
+      "נדחה": "Rejected",
+      "בטיפול": "In Progress",
+      "מחק": "Delete",
+      "מחק תשלום": "Delete Payment",
+      "מחק + הסר גישה": "Delete + Remove Access",
+      "הכל": "All",
+      "שם": "Name",
+      "אימייל": "Email",
+      "סיסמה": "Password",
+      "סטטוס": "Status",
+      "תאריך": "Date",
+      "סכום": "Amount",
+      "משתמש": "User",
+      "מוצר": "Product",
+      "פעולות": "Actions",
+      "חיפוש": "Search",
+      "ברוכים הבאים": "Welcome",
+      "הפרופיל שלי": "My Profile",
+      "הרכישות שלי": "My Purchases",
+      "שלח דיו": "Send Report"
+    }
+  };
+
+  dictionary.he = {};
+  Object.keys(dictionary.en).forEach(function (he) {
+    dictionary.he[dictionary.en[he]] = he;
+  });
+
+  let currentLanguage = localStorage.getItem("interface_language") || "he";
+  let applying = false;
+
+  function translateText(text, lang) {
+    if (!text || !dictionary[lang]) return text;
+    let output = text;
+    const keys = Object.keys(dictionary[lang]).sort(function(a, b){ return b.length - a.length; });
+    keys.forEach(function(key){
+      output = output.split(key).join(dictionary[lang][key]);
+    });
+    return output;
+  }
+
+  function shouldSkip(node) {
+    if (!node || !node.parentElement) return true;
+    const tag = node.parentElement.tagName;
+    return ["SCRIPT", "STYLE", "TEXTAREA", "CODE", "PRE"].includes(tag);
+  }
+
+  function translateNodeText(root, lang) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node) {
+        if (shouldSkip(node)) return NodeFilter.FILTER_REJECT;
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function(node) {
+      const newText = translateText(node.nodeValue, lang);
+      if (newText !== node.nodeValue) node.nodeValue = newText;
+    });
+  }
+
+  function translateAttributes(root, lang) {
+    const elements = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    elements.forEach(function(el) {
+      ["placeholder", "title", "aria-label"].forEach(function(attr) {
+        if (el.hasAttribute && el.hasAttribute(attr)) {
+          const val = el.getAttribute(attr);
+          const newVal = translateText(val, lang);
+          if (newVal !== val) el.setAttribute(attr, newVal);
+        }
+      });
+    });
+  }
+
+  function updateButtons() {
+    const box = document.getElementById("auto-language-switcher");
+    if (!box) return;
+    const heBtn = box.querySelector("[data-lang-btn='he']");
+    const enBtn = box.querySelector("[data-lang-btn='en']");
+    if (heBtn) heBtn.style.opacity = currentLanguage === "he" ? "1" : "0.55";
+    if (enBtn) enBtn.style.opacity = currentLanguage === "en" ? "1" : "0.55";
+  }
+
+  function applyLanguage(lang) {
+    if (applying || !document.body) return;
+    applying = true;
+    currentLanguage = lang;
+    localStorage.setItem("interface_language", lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    document.body.dir = lang === "he" ? "rtl" : "ltr";
+    translateNodeText(document.body, lang);
+    translateAttributes(document.body, lang);
+    updateButtons();
+    setTimeout(function(){ applying = false; }, 100);
+  }
+
+  function addSwitcher() {
+  // מחיקת כפתור שפה ישן אם קיים
+  var oldLangSwitcher = document.getElementById("language-switcher");
+  if (oldLangSwitcher && oldLangSwitcher.id !== "auto-language-switcher") {
+    oldLangSwitcher.remove();
+  }
+
+    if (document.getElementById("auto-language-switcher")) return;
+    const box = document.createElement("div");
+    box.id = "auto-language-switcher";
+    box.style.position = "fixed";
+    box.style.right = "18px";
+    box.style.bottom = "78px";
+    box.style.zIndex = "999999";
+    box.style.display = "flex";
+    box.style.gap = "8px";
+    box.style.direction = "ltr";
+    box.innerHTML = '<button data-lang-btn="he" style="padding:9px 13px;border:0;border-radius:12px;cursor:pointer;font-weight:bold;background:#e5e7eb;color:#111827;box-shadow:none;>עברית</button><button data-lang-btn="en" style="padding:9px 13px;border:0;border-radius:12px;cursor:pointer;font-weight:bold;background:#e5e7eb;color:#111827;box-shadow:none;>English</button>';
+    document.body.appendChild(box);
+    // תיקון עיצוב לכפתורי שפה
+    box.style.minWidth = "210px";
+    box.style.justifyContent = "center";
+    box.style.alignItems = "center";
+
+    setTimeout(function(){
+      var buttons = box.querySelectorAll("button");
+      buttons.forEach(function(btn){
+        btn.style.minWidth = "92px";
+        btn.style.height = "42px";
+        btn.style.padding = "9px 14px";
+        btn.style.textAlign = "center";
+        btn.style.whiteSpace = "nowrap";
+        btn.style.overflow = "visible";
+        btn.style.lineHeight = "1.2";
+        btn.style.fontSize = "16px";
+        btn.style.direction = "ltr";
+        btn.style.unicodeBidi = "plaintext";
+      });
+
+      var heButton = box.querySelector("[data-lang-btn='he']");
+      if (heButton) {
+        heButton.textContent = "עברית";
+        heButton.style.direction = "rtl";
+        heButton.style.fontFamily = "Arial, sans-serif";
+      }
+
+      var enButton = box.querySelector("[data-lang-btn='en']");
+      if (enButton) {
+        enButton.textContent = "English";
+        enButton.style.direction = "ltr";
+        enButton.style.fontFamily = "Arial, sans-serif";
+      }
+    }, 0);
+
+    box.querySelector("[data-lang-btn='he']").onclick = function(){ applyLanguage("he"); };
+    box.querySelector("[data-lang-btn='en']").onclick = function(){ applyLanguage("en"); };
+    updateButtons();
+  }
+
+  function watchDynamicContent() {
+    const observer = new MutationObserver(function() {
+      if (applying) return;
+      setTimeout(function(){ applyLanguage(currentLanguage); }, 80);
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  window.setInterfaceLanguage = applyLanguage;
+
+  window.addEventListener("DOMContentLoaded", function () {
+    addSwitcher();
+    applyLanguage(currentLanguage);
+    watchDynamicContent();
+  });
+})();
+
+
+// LANG_BUTTON_SHADOW_FIX
+(function(){
+  function fixLangButtonShadow(){
+    var selectors = [
+      '#auto-language-switcher',
+      '#auto-language-switcher button',
+      '#login-force-lang-switcher',
+      '#login-force-lang-switcher button',
+      '#language-switcher',
+      '#language-switcher button'
+    ];
+
+    selectors.forEach(function(sel){
+      document.querySelectorAll(sel).forEach(function(el){
+        el.style.boxShadow = 'none';
+        el.style.filter = 'none';
+        el.style.textShadow = 'none';
+      });
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', fixLangButtonShadow);
+  setTimeout(fixLangButtonShadow, 100);
+  setTimeout(fixLangButtonShadow, 500);
+  setTimeout(fixLangButtonShadow, 1200);
+})();
+
+
+// FORCE LANGUAGE BUTTONS EVERYWHERE
+(function(){
+
+function createFloatingLanguageButtons(){
+
+    if(document.getElementById("floating-language-switcher")){
+        return;
+    }
+
+    const box = document.createElement("div");
+
+    box.id = "floating-language-switcher";
+
+    box.innerHTML = `
+        <button id="lang-he-btn">עברית</button>
+        <button id="lang-en-btn">English</button>
+    `;
+
+    box.style.position = "fixed";
+    box.style.bottom = "20px";
+    box.style.left = "20px";
+    box.style.zIndex = "999999";
+    box.style.display = "flex";
+    box.style.gap = "10px";
+
+    document.body.appendChild(box);
+
+    const style = document.createElement("style");
+
+    style.innerHTML = `
+        #floating-language-switcher{
+            direction:ltr !important;
+        }
+
+        #floating-language-switcher button{
+            background:#ffffff;
+            color:#000000;
+            border:none;
+            border-radius:12px;
+            padding:10px 18px;
+            font-weight:bold;
+            cursor:pointer;
+            box-shadow:none !important;
+            min-width:110px;
+        }
+
+        #floating-language-switcher button:hover{
+            opacity:0.92;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    document.getElementById("lang-he-btn").onclick = function(){
+        localStorage.setItem("interface_language","he");
+        location.reload();
+    };
+
+    document.getElementById("lang-en-btn").onclick = function(){
+        localStorage.setItem("interface_language","en");
+        location.reload();
+    };
+}
+
+window.addEventListener("load", function(){
+    setTimeout(createFloatingLanguageButtons, 500);
+    setTimeout(createFloatingLanguageButtons, 1500);
+});
+
+})();
+
+
+// MOVE LANGUAGE BUTTONS TO SIDEBAR
+(function(){
+  function findSidebar(){
+    return document.querySelector('.sidebar') ||
+           document.querySelector('aside') ||
+           document.querySelector('nav') ||
+           document.querySelector('[class*="side"]') ||
+           document.querySelector('[class*="menu"]');
+  }
+
+  function createSidebarLanguageButtons(){
+    var oldFloating = document.getElementById('floating-language-switcher');
+    if (oldFloating) oldFloating.remove();
+
+    var oldAuto = document.getElementById('auto-language-switcher');
+    if (oldAuto) oldAuto.remove();
+
+    var oldLogin = document.getElementById('login-force-lang-switcher');
+    if (oldLogin) oldLogin.remove();
+
+    if (document.getElementById('sidebar-language-switcher')) return;
+
+    var sidebar = findSidebar();
+    if (!sidebar) {
+      setTimeout(createSidebarLanguageButtons, 500);
+      return;
+    }
+
+    var box = document.createElement('div');
+    box.id = 'sidebar-language-switcher';
+    box.style.display = 'flex';
+    box.style.gap = '8px';
+    box.style.justifyContent = 'center';
+    box.style.alignItems = 'center';
+    box.style.margin = '12px 10px';
+    box.style.padding = '8px';
+    box.style.direction = 'ltr';
+
+    box.innerHTML =
+      '<button id="sidebar-lang-he" type="button">עברית</button>' +
+      '<button id="sidebar-lang-en" type="button">English</button>';
+
+    if (!document.getElementById('sidebar-language-switcher-style')) {
+      var style = document.createElement('style');
+      style.id = 'sidebar-language-switcher-style';
+      style.innerHTML =
+        '#sidebar-language-switcher button{min-width:76px!important;height:36px!important;padding:7px 10px!important;border:0!important;border-radius:10px!important;background:#e5e7eb!important;color:#111827!important;font-family:Arial,sans-serif!important;font-size:14px!important;font-weight:bold!important;cursor:pointer!important;box-shadow:none!important;white-space:nowrap!important;text-align:center!important;}#sidebar-language-switcher button:hover{background:#ffffff!important;}';
+      document.head.appendChild(style);
+    }
+
+    var logout = Array.from(sidebar.querySelectorAll('button,a,div')).find(function(el){
+      var t = (el.textContent || '').trim();
+      return t.includes('יציאה') || t.includes('Logout');
+    });
+
+    if (logout && logout.parentElement) {
+      logout.parentElement.insertBefore(box, logout);
+    } else {
+      sidebar.appendChild(box);
+    }
+
+    document.getElementById('sidebar-lang-he').onclick = function(){
+      localStorage.setItem('interface_language','he');
+      localStorage.setItem('site_lang','he');
+      if (window.setInterfaceLanguage) window.setInterfaceLanguage('he');
+      else location.reload();
+    };
+
+    document.getElementById('sidebar-lang-en').onclick = function(){
+      localStorage.setItem('interface_language','en');
+      localStorage.setItem('site_lang','en');
+      if (window.setInterfaceLanguage) window.setInterfaceLanguage('en');
+      else location.reload();
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', function(){
+    setTimeout(createSidebarLanguageButtons, 300);
+    setTimeout(createSidebarLanguageButtons, 900);
+    setTimeout(createSidebarLanguageButtons, 1800);
+  });
+
+  window.addEventListener('load', function(){
+    setTimeout(createSidebarLanguageButtons, 500);
+    if(document.body){
+      var obs = new MutationObserver(function(){
+        setTimeout(createSidebarLanguageButtons, 200);
+      });
+      obs.observe(document.body, {childList:true, subtree:true});
+    }
+  });
+})();
+
+
+/* FINAL_BROKEN_TEXT_FIX */
+setInterval(() => {
+    document.querySelectorAll("div,span,p").forEach(el => {
+        const txt = (el.innerText || "").trim();
+
+        if (
+            txt === "\\ח" ||
+            txt === "ח\\" ||
+            txt === "/ח" ||
+            txt === "ח/" ||
+            txt === "\\n" ||
+            txt === ""
+        ) {
+            el.style.display = "none";
+        }
+    });
+}, 1000);

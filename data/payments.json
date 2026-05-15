@@ -1,0 +1,40 @@
+[
+  {
+    "id": "pay_1777978055918",
+    "userId": "admin-001",
+    "email": "admin@test.com",
+    "productId": "p1",
+    "status": "paid",
+    "type": "test",
+    "createdAt": "2026-05-05T10:47:35.919Z",
+    "updatedAt": "2026-05-12T08:17:07.592Z"
+  },
+  {
+    "id": "pay_1777967574306",
+    "userId": "admin-001",
+    "email": "admin@test.com",
+    "productId": "p1",
+    "status": "paid",
+    "type": "test",
+    "createdAt": "2026-05-05T07:52:54.307Z"
+  },
+  {
+    "id": "pay_1777935531953",
+    "userId": "admin-001",
+    "email": "admin@test.com",
+    "productId": "p1",
+    "status": "paid",
+    "type": "test",
+    "createdAt": "2026-05-04T22:58:51.953Z"
+  },
+  {
+    "id": "pay_1777933445200",
+    "userId": "admin-001",
+    "email": "admin@test.com",
+    "productId": "p2",
+    "status": "paid",
+    "type": "test",
+    "createdAt": "2026-05-04T22:24:05.200Z",
+    "updatedAt": "2026-05-12T08:17:37.943Z"
+  }
+]

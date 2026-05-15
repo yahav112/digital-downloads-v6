@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "eb6910d1-9b56-434a-8cd8-b37f8d15df5f",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-15T21:50:40.708Z"
+  },
+  {
+    "id": "8797b7a6-8b1f-48b2-bf90-d9ce96fd5b7b",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש yahav3412@gmail.com ל-approved",
+    "ip": "::1",
+    "timestamp": "2026-05-13T18:32:04.225Z"
+  },
+  {
+    "id": "cfad46bc-8d76-43f9-a101-49f257e1e210",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-13T18:31:29.364Z"
+  },
+  {
+    "id": "45aa2a7b-acac-44a7-ad48-822eb387eb92",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-13T18:31:03.787Z"
+  },
+  {
+    "id": "45d69b2d-0599-475b-bf07-eaa0ee06c320",
+    "type": "register",
+    "userId": "bdb72d2d-68ca-4d67-841d-e8e354021ee4",
+    "details": "הרשמה חדשה: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-13T18:20:57.596Z"
+  },
+  {
+    "id": "ad8541d7-ad13-4ec6-ae35-d7b125f3a199",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-13T18:12:32.573Z"
+  },
+  {
+    "id": "198dd67c-9c16-4bc4-af60-674cf89620eb",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:48:17.468Z"
+  },
+  {
+    "id": "79d295cc-c2c2-4a70-91ce-523cc629c998",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933445200 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:17:37.946Z"
+  },
+  {
+    "id": "af0e84c3-88aa-4a20-bb84-5dfbb3919622",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933445200 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:17:35.405Z"
+  },
+  {
+    "id": "79d37d64-fd17-4b59-8751-bf459277aa35",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933445200 ל-unpaid",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:17:27.795Z"
+  },
+  {
+    "id": "17c24127-7551-4626-a8c3-3eb934f07d36",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777978055918 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:17:07.595Z"
+  },
+  {
+    "id": "5bb27d75-c55f-4bc0-b3c4-2838794cc54c",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777978055918 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:17:04.989Z"
+  },
+  {
+    "id": "d5a4628d-552e-4f17-a849-61240571cf42",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T08:10:18.941Z"
+  },
+  {
+    "id": "d23f9923-b549-44d8-b433-be3bc555be30",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T07:46:49.600Z"
+  },
+  {
+    "id": "20d2f90a-fdbc-4b70-958e-41f3adafcfc1",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T07:46:13.199Z"
+  },
+  {
+    "id": "d60e06d1-3c08-4e76-aa13-444b6189d3c0",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T07:34:29.278Z"
+  },
+  {
+    "id": "c1e80650-b65b-48f3-a0e7-c704ba5ed734",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T07:31:25.125Z"
+  },
+  {
+    "id": "63ca08f2-751f-4d03-b965-bc67a57983a4",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T06:07:57.506Z"
+  },
+  {
+    "id": "6a9f0c69-96e1-4d0b-8408-b388ba18ed68",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T06:03:59.795Z"
+  },
+  {
+    "id": "c2cc53aa-d5ed-4494-8ae9-b5db2883cdeb",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T05:01:57.174Z"
+  },
+  {
+    "id": "97c41edd-53eb-4ab0-8d27-3c26d7a39521",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T04:34:53.370Z"
+  },
+  {
+    "id": "6f605d56-0481-4239-85b4-1c931e047553",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T03:59:05.565Z"
+  },
+  {
+    "id": "e44169f1-b739-4968-b083-a419fc5cec22",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T03:10:27.573Z"
+  },
+  {
+    "id": "78e81dc1-c151-45b4-b693-68ffc1e8fc81",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T02:43:36.006Z"
+  },
+  {
+    "id": "821fc509-5ba5-4517-9991-e82d0e3d5d2e",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T02:24:46.815Z"
+  },
+  {
+    "id": "faf4a1b9-e76f-4096-afd8-6315a571ebaf",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-12T01:23:25.029Z"
+  },
+  {
+    "id": "bd2595f3-995b-45bb-accf-55b1bc7ecf6b",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T23:26:41.488Z"
+  },
+  {
+    "id": "44b9217b-3847-4203-940b-8d01676114dc",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T22:55:40.360Z"
+  },
+  {
+    "id": "a2b04343-a135-425f-b8b3-3bda689f7a87",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T22:54:55.503Z"
+  },
+  {
+    "id": "bf2e983c-cdaf-43b8-8dce-499d05add4de",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T22:52:19.276Z"
+  },
+  {
+    "id": "c80ac9da-5fd3-4906-8594-23343ab0404b",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T21:45:21.444Z"
+  },
+  {
+    "id": "eef2ce39-6b60-4195-892a-8214a44480de",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:30:58.562Z"
+  },
+  {
+    "id": "5b471e4b-1eb6-4dd6-8aaf-4f2d8c34a0b3",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:22:56.482Z"
+  },
+  {
+    "id": "2e9dbd4e-181b-4eb7-a9db-4898f6be5215",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת תשלום pay_1777933434887",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:21:51.948Z"
+  },
+  {
+    "id": "f40f6fe4-da5f-41df-85e6-87d946531ef7",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777978055918 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:20:34.422Z"
+  },
+  {
+    "id": "03e25736-8b20-4151-ab08-5af27b3a390a",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777978055918 ל-unpaid",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:20:30.996Z"
+  },
+  {
+    "id": "5da21d7c-7760-47c8-9ff4-1f6a39f3a5f9",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777978055918 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:20:27.877Z"
+  },
+  {
+    "id": "bf45df8c-9f57-422d-a0e0-4857538e02e2",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T13:19:49.559Z"
+  },
+  {
+    "id": "3f0c554b-a162-4e31-9efe-447e3a3b3e5c",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T12:44:59.853Z"
+  },
+  {
+    "id": "bcde20c5-1192-448e-b40f-d474592cda03",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-11T12:44:52.541Z"
+  },
+  {
+    "id": "9e1ad54c-c057-424b-ba13-46f94bd39a27",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-11T12:19:46.776Z"
+  },
+  {
+    "id": "5fb520c8-1765-47c5-a603-12060053d9e3",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-11T12:19:44.406Z"
+  },
+  {
+    "id": "b3bef51f-452d-4844-abdd-8d6a58863fe9",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T12:18:41.597Z"
+  },
+  {
+    "id": "9a84b3bb-8a0b-4710-b911-68fbcc251087",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T09:42:46.210Z"
+  },
+  {
+    "id": "3158d502-ae57-4c05-903c-b58331f89a2b",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T09:40:59.474Z"
+  },
+  {
+    "id": "ffc028ce-648f-4bbd-a270-59a5e689ede8",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-11T08:29:11.320Z"
+  },
+  {
+    "id": "f0a070a2-0f35-4ffc-b480-c95cb92bed64",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T22:12:27.492Z"
+  },
+  {
+    "id": "49cc5c61-f9f8-4ae6-90e9-e92a6a77c380",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-10T22:12:20.035Z"
+  },
+  {
+    "id": "51642e82-9ede-424f-ba42-36a6de7e78dc",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777978055918 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:41:22.905Z"
+  },
+  {
+    "id": "4d529ca1-9928-470b-8441-b43fba043fef",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:39:43.540Z"
+  },
+  {
+    "id": "664bc5c0-9d65-428a-a6d1-6d9e87d94107",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:39:34.973Z"
+  },
+  {
+    "id": "e9b5ccc4-be00-4dfc-b91b-1a9982b0eb5e",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:38:50.791Z"
+  },
+  {
+    "id": "4651dc73-c572-45d2-a64d-45c1172fcc75",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:38:50.722Z"
+  },
+  {
+    "id": "a50e08ad-daa6-4812-8c4e-a76e28216962",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:29:08.040Z"
+  },
+  {
+    "id": "d902da89-e9e0-4d15-9a38-17014a080351",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:27:34.630Z"
+  },
+  {
+    "id": "ac3afa14-7b5d-4837-bdb9-d18ee2cc6ac7",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:27:31.366Z"
+  },
+  {
+    "id": "3e4c9ea8-c6de-44e2-bc59-d8d30cc399cf",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933434887 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:27:25.625Z"
+  },
+  {
+    "id": "0f242bba-c70d-4c6c-99d2-88f66aa85983",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:21:51.503Z"
+  },
+  {
+    "id": "84ece311-a68b-4db2-847d-b0e115a21886",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:13:02.112Z"
+  },
+  {
+    "id": "e6edaa0d-2dd8-46e2-8d85-14402acbbe7f",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:08:01.714Z"
+  },
+  {
+    "id": "5ea8f668-0fc3-49e6-828e-ac3519def012",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T21:08:01.675Z"
+  },
+  {
+    "id": "60403a8d-f79e-461b-9376-443c3441d496",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T20:50:34.798Z"
+  },
+  {
+    "id": "7aa228b7-11ee-4d29-b979-3a047994d39d",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T20:44:36.483Z"
+  },
+  {
+    "id": "54b59610-a59a-4f34-a8f3-d83c4d82c9b2",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T20:13:53.710Z"
+  },
+  {
+    "id": "1ad919be-5994-42a7-bf36-f746ab39bf5b",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T20:10:49.724Z"
+  },
+  {
+    "id": "b85291aa-51be-4f7b-b61e-42366f3ac67c",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T19:49:08.244Z"
+  },
+  {
+    "id": "3091d72b-4ae3-4979-88e2-b23d7f5eac9d",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-10T14:15:21.602Z"
+  },
+  {
+    "id": "e6ffe1e5-5f9a-4eb7-aab9-1c3f7b57e748",
+    "type": "login_fail",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "ניסיון כניסה נכשל: recx77796@gmail.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-10T14:15:05.358Z"
+  },
+  {
+    "id": "b89e66a0-34f9-4938-9898-5e27aaa9bab8",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T19:27:05.321Z"
+  },
+  {
+    "id": "f57978bd-c9f1-4326-a2db-3e99b031b147",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T19:06:13.662Z"
+  },
+  {
+    "id": "d28f4fb3-f614-49db-832a-a94fbd7d21ea",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:56:55.978Z"
+  },
+  {
+    "id": "0b453a59-2a0a-4a45-aaa3-8ad4a6b500cd",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:56:55.943Z"
+  },
+  {
+    "id": "8e6f892f-7960-44e5-b461-1fc5782a0c15",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:33:49.563Z"
+  },
+  {
+    "id": "fc2d83b3-7649-448f-be9f-47ab5b3257b8",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:32:59.339Z"
+  },
+  {
+    "id": "90ae359e-5a80-4122-a4cb-21663f2fc98e",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:30:43.379Z"
+  },
+  {
+    "id": "69180597-39d7-42d0-bc4b-c3c743e4e635",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:29:53.051Z"
+  },
+  {
+    "id": "c17c3257-4e7c-4daa-978a-95533be3b046",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש recx77796@gmail.com ל-approved",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:11:23.978Z"
+  },
+  {
+    "id": "c997ac03-775c-434e-a909-e68a8bbef1d2",
+    "type": "login",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:10:41.307Z"
+  },
+  {
+    "id": "d5962444-dc0a-4c49-bddb-e83fe6e68b9e",
+    "type": "register",
+    "userId": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "details": "הרשמה חדשה: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:10:23.091Z"
+  },
+  {
+    "id": "bf54eba5-1652-4a53-ae85-332dce124537",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת משתמש: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:09:42.530Z"
+  },
+  {
+    "id": "fe999561-ebd7-4c2f-acc0-bdec818fe7f4",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת משתמש: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:09:36.972Z"
+  },
+  {
+    "id": "a27f78f0-7a87-410a-a6d6-18e26791c762",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת תשלום pay_1777933426297",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:09:14.656Z"
+  },
+  {
+    "id": "5232218b-d86d-4709-9f92-53f28b3ff130",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:39.644Z"
+  },
+  {
+    "id": "a156a452-fa12-41dc-afff-8659e6ed900f",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:35.859Z"
+  },
+  {
+    "id": "8b295c06-5c50-4949-9eb9-a161bd692c00",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:28.938Z"
+  },
+  {
+    "id": "7aa36b12-1833-4716-9c3f-30c777ff2e3a",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:25.202Z"
+  },
+  {
+    "id": "3a1bbd0f-4b0e-4346-8d90-6210e418b13b",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:22.675Z"
+  },
+  {
+    "id": "48e83562-ff20-4cac-bb43-4f2cd0511c19",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:13.730Z"
+  },
+  {
+    "id": "4865997f-350f-4553-8635-25a52ee79b99",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:09.418Z"
+  },
+  {
+    "id": "c69a1ff7-7814-47d3-8c8a-7106234ea46a",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:04:02.076Z"
+  },
+  {
+    "id": "f4b8b869-7e28-4441-9044-f91bd34df2a6",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777933426297 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:03:58.653Z"
+  },
+  {
+    "id": "40037de2-5a5b-44cf-a3cc-220ed20bd93a",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-09T17:02:02.944Z"
+  },
+  {
+    "id": "ee390dd7-bcf0-40ee-bf6c-eb3294d1a5a5",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-06T19:52:21.280Z"
+  },
+  {
+    "id": "22e6f870-c578-4bca-ad67-7f0d7372e3e4",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-06T16:27:12.230Z"
+  },
+  {
+    "id": "5c93fe74-7caa-4346-b8d2-a6137d0a1735",
+    "type": "login",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-06T15:10:25.172Z"
+  },
+  {
+    "id": "ab2d24fb-b8b6-4ec2-9062-15ec4b5ff1dc",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-06T14:32:02.648Z"
+  },
+  {
+    "id": "d30d4eb5-ac75-413c-8d8e-b24b0d5b685b",
+    "type": "login",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-06T14:06:19.811Z"
+  },
+  {
+    "id": "f5bbc2aa-a79f-4dde-ade2-1ffa00856a2a",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-06T14:05:22.058Z"
+  },
+  {
+    "id": "8d3f9940-5a66-448b-b500-6a1febc739fc",
+    "type": "login",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T22:22:22.129Z"
+  },
+  {
+    "id": "e6c7903b-bf04-4154-905e-75d276782b01",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T21:17:15.081Z"
+  },
+  {
+    "id": "5acfeadd-1da3-4205-9041-bc382147e44d",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת תשלום pay_1777981818888 והסרת גישה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:37:58.746Z"
+  },
+  {
+    "id": "f6b1ab12-e147-47f3-a3c9-d17bc4bef9eb",
+    "type": "blocked",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "ניסיון הורדה חסום - לא שולם: e60b16aa-9194-48b1-bfba-70fb4813d545",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:37:01.229Z"
+  },
+  {
+    "id": "e4e0505e-370a-4f01-a13b-a1d4b235a1d3",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת תשלום 82b2a376-1b86-4e4a-9275-dc81895d2ef9 והסרת גישה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:36:48.562Z"
+  },
+  {
+    "id": "0057c755-933f-421c-9b93-0f65ba9751a8",
+    "type": "download",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "הורדה: מוזיקה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:34:03.812Z"
+  },
+  {
+    "id": "d5293202-fe1c-4719-bbdd-66aa04907aa3",
+    "type": "download",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "הורדה: מוזיקה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:34:03.792Z"
+  },
+  {
+    "id": "03eef6c3-950c-40df-8b11-54a7b05addb4",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום 82b2a376-1b86-4e4a-9275-dc81895d2ef9 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:33:38.836Z"
+  },
+  {
+    "id": "2251d25c-d371-4fb2-bda9-6a64f4462bf5",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:32:27.868Z"
+  },
+  {
+    "id": "b9d8eb91-c58a-4f5a-af7f-e858225eb9bc",
+    "type": "purchase",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "בקשת רכישה: מוזיקה - ₪49",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:31:48.730Z"
+  },
+  {
+    "id": "a67fff0e-966a-4168-8970-0f2c68962acb",
+    "type": "login",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:26:37.628Z"
+  },
+  {
+    "id": "b42ca5f2-2c92-4c12-aa02-1f4ddaed471f",
+    "type": "login_fail",
+    "userId": "55cf7e72-7908-4f18-a145-2daf199ad126",
+    "details": "ניסיון כניסה נכשל: yahav3412@gmail.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:26:17.569Z"
+  },
+  {
+    "id": "f73aaf5e-f7dc-459f-be87-b905c48b8649",
+    "type": "login_fail",
+    "userId": "55cf7e72-7908-4f18-a145-2daf199ad126",
+    "details": "ניסיון כניסה נכשל: yahav3412@gmail.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:26:07.483Z"
+  },
+  {
+    "id": "af75c914-c9b9-4fe2-9342-6a5ec6a87f62",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת תשלום a7f04c66-b2c4-4bf5-b98c-62c53686af30",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:25:34.943Z"
+  },
+  {
+    "id": "2cda9dcf-2a8d-49a3-8921-3bdd71625565",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T15:20:33.134Z"
+  },
+  {
+    "id": "69ae5545-dd95-4f5f-8233-7f43fbddc50c",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש yahav3412@gmail.com ל-approved",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:18:45.449Z"
+  },
+  {
+    "id": "aa834ec1-1bf0-471c-bde3-db0b24f45c5d",
+    "type": "login",
+    "userId": "55cf7e72-7908-4f18-a145-2daf199ad126",
+    "details": "כניסה מוצלחת: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:17:56.750Z"
+  },
+  {
+    "id": "70680e17-b5e9-4047-bb6e-86b1f59f13b4",
+    "type": "register",
+    "userId": "55cf7e72-7908-4f18-a145-2daf199ad126",
+    "details": "הרשמה חדשה: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:17:40.896Z"
+  },
+  {
+    "id": "4b2fa944-225e-4cd1-a989-3b6bfd90295e",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "מחיקת משתמש: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:16:26.078Z"
+  },
+  {
+    "id": "7135bcd9-4c67-4590-8800-114f65f32528",
+    "type": "download",
+    "userId": "4e778c3b-f64a-4239-9325-fa08d79acda5",
+    "details": "הורדה: מוזיקה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:10:44.388Z"
+  },
+  {
+    "id": "ae972baf-a33e-45a9-8433-779e1389ac45",
+    "type": "download",
+    "userId": "4e778c3b-f64a-4239-9325-fa08d79acda5",
+    "details": "הורדה: מוזיקה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:10:44.360Z"
+  },
+  {
+    "id": "5e7ee3f8-cb97-453d-9fb9-cb4b81b693cc",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום a7f04c66-b2c4-4bf5-b98c-62c53686af30 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:09:39.401Z"
+  },
+  {
+    "id": "9807c5eb-446a-492e-b195-26f0d6011d3e",
+    "type": "purchase",
+    "userId": "4e778c3b-f64a-4239-9325-fa08d79acda5",
+    "details": "בקשת רכישה: מוזיקה - ₪49",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:06:36.226Z"
+  },
+  {
+    "id": "d1adea09-81ec-48ed-a323-90d329b0b0cf",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "סימון חשוד: recx77796@gmail.com = false",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:05:53.701Z"
+  },
+  {
+    "id": "dda20827-3488-4785-abed-7842748d868a",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "סימון חשוד: recx77796@gmail.com = true",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:05:47.454Z"
+  },
+  {
+    "id": "ecabcee9-a94b-4111-a5b3-9ce4b8b47cfd",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש recx77796@gmail.com ל-approved",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:05:42.740Z"
+  },
+  {
+    "id": "197b4ac3-f1c9-43f7-8b01-e9a28b7d28fd",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש recx77796@gmail.com ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-05T13:05:36.642Z"
+  },
+  {
+    "id": "1862aa29-a36e-400a-9a9d-cb8ab6bd4dc2",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777981818888 ל-paid",
+    "ip": "::1",
+    "timestamp": "2026-05-05T12:58:20.174Z"
+  },
+  {
+    "id": "3e46d152-392a-46fe-8347-05050831203d",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון תשלום pay_1777981818888 ל-pending",
+    "ip": "::1",
+    "timestamp": "2026-05-05T12:58:17.167Z"
+  },
+  {
+    "id": "cbe87275-feba-48e5-82e6-e4474483965b",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "הוספת מוצר: מוזיקה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T12:48:59.413Z"
+  },
+  {
+    "id": "7cb90ff4-5ee3-4b7c-b1b7-ddd26809b497",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש yahav3412@gmail.com ל-approved",
+    "ip": "::1",
+    "timestamp": "2026-05-05T12:02:06.368Z"
+  },
+  {
+    "id": "f1d4ac7c-958c-4498-bc9a-bf134e8e8fbf",
+    "type": "login",
+    "userId": "4e778c3b-f64a-4239-9325-fa08d79acda5",
+    "details": "כניסה מוצלחת: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:58:33.620Z"
+  },
+  {
+    "id": "bb2cd23c-b05e-4891-91cb-2e2ece4a8b28",
+    "type": "register",
+    "userId": "4e778c3b-f64a-4239-9325-fa08d79acda5",
+    "details": "הרשמה חדשה: yahav3412@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:58:20.624Z"
+  },
+  {
+    "id": "b503a876-19a2-4be3-a7e3-0dfb5baa5e7e",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון סטטוס משתמש recx77796@gmail.com ל-approved",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:07:48.771Z"
+  },
+  {
+    "id": "47efe9a0-f46d-4c34-aea6-e4997bff6013",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:03:24.015Z"
+  },
+  {
+    "id": "c002f82e-9861-42f1-8869-54aa3b7979f1",
+    "type": "login",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "כניסה מוצלחת: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:02:54.328Z"
+  },
+  {
+    "id": "d9c5ca00-c238-450e-9720-202b3aa89c8d",
+    "type": "login_fail",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "ניסיון כניסה נכשל: recx77796@gmail.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:02:43.655Z"
+  },
+  {
+    "id": "5c9b3b6a-1bc4-48c3-9b86-82fb9a7bd39a",
+    "type": "register",
+    "userId": "acf8f1bd-a477-4c57-9642-7ee7028cdbb3",
+    "details": "הרשמה חדשה: recx77796@gmail.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T11:02:25.125Z"
+  },
+  {
+    "id": "9e2b2c82-9171-4497-8541-ed26835eb641",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T10:49:19.608Z"
+  },
+  {
+    "id": "eebf9ecd-1747-493a-b53a-7b053387e14a",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T10:39:14.603Z"
+  },
+  {
+    "id": "67496d73-262b-4c95-b1a7-e917737a2bed",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T10:21:59.374Z"
+  },
+  {
+    "id": "000f205f-0754-4b46-aae9-e4ebf79ff07b",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T10:14:30.705Z"
+  },
+  {
+    "id": "dbce7019-623b-4388-bba0-b89ca4653c43",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-05T07:52:22.986Z"
+  },
+  {
+    "id": "38262a30-1b52-4ca2-8839-535300992bdd",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T22:58:02.796Z"
+  },
+  {
+    "id": "5ea76684-e2ab-4540-b608-6e40a932ef16",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T22:22:48.255Z"
+  },
+  {
+    "id": "643b44f6-1993-4899-82bd-edbf3d343007",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T21:50:23.712Z"
+  },
+  {
+    "id": "783b2eed-17d1-4fa7-9d37-092d60f09bdb",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T21:36:36.546Z"
+  },
+  {
+    "id": "a1917853-3c2c-4887-a87f-4521e57fce32",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T20:50:46.583Z"
+  },
+  {
+    "id": "0b5b28c9-5f2e-409f-ac00-116fd42a5cee",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T20:08:22.134Z"
+  },
+  {
+    "id": "1777923078786",
+    "time": "2026-05-04T19:31:18.786Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה מאושרת: חבילת הורדות",
+    "ip": "::1"
+  },
+  {
+    "id": "e3bd0339-4ddd-449b-bda9-728699d4b143",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T19:30:17.055Z"
+  },
+  {
+    "id": "1777918436030",
+    "time": "2026-05-04T18:13:56.030Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה מאושרת: חבילת הורדות",
+    "ip": "::1"
+  },
+  {
+    "id": "26eb0c6b-769b-4f07-8b49-0c92dca8de47",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T18:13:47.341Z"
+  },
+  {
+    "id": "b9ad9b93-5f32-40aa-a9a9-50f952dcd335",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון מוצר: מוצר בדיקה 1",
+    "ip": "::1",
+    "timestamp": "2026-05-04T18:12:42.824Z"
+  },
+  {
+    "id": "1777918347583",
+    "time": "2026-05-04T18:12:27.583Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה מאושרת: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "994e5cfe-e57d-4fe3-9f24-d9401c380591",
+    "type": "admin_update",
+    "userId": "admin-001",
+    "details": "עדכון מוצר: מוצר בדיקה 1",
+    "ip": "::1",
+    "timestamp": "2026-05-04T18:11:41.082Z"
+  },
+  {
+    "id": "b2e20b03-2309-489b-a1e2-4e7008f72ed9",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T18:11:18.908Z"
+  },
+  {
+    "id": "1777917986367",
+    "time": "2026-05-04T18:06:26.367Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה מאושרת: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "7a6f1716-e2df-4797-a95b-eb4e0f5929ed",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T18:06:08.151Z"
+  },
+  {
+    "id": "1777917070305",
+    "time": "2026-05-04T17:51:10.305Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "1777915173501",
+    "time": "2026-05-04T17:19:33.501Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "1777915105413",
+    "time": "2026-05-04T17:18:25.413Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה: חבילת הורדות",
+    "ip": "::1"
+  },
+  {
+    "id": "1777915103563",
+    "time": "2026-05-04T17:18:23.563Z",
+    "email": "admin@test.com",
+    "type": "PAYMENT_SUCCESS_TEST",
+    "details": "תשלום בדיקה אושר עבור מוצר: חבילת הורדות",
+    "ip": "::1"
+  },
+  {
+    "id": "1777915015928",
+    "time": "2026-05-04T17:16:55.928Z",
+    "email": "admin@test.com",
+    "type": "DOWNLOAD_SUCCESS",
+    "details": "הורדה: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "1777915012632",
+    "time": "2026-05-04T17:16:52.632Z",
+    "email": "admin@test.com",
+    "type": "PAYMENT_SUCCESS_TEST",
+    "details": "תשלום בדיקה אושר עבור מוצר: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "1777915003142",
+    "time": "2026-05-04T17:16:43.142Z",
+    "email": "admin@test.com",
+    "type": "PAYMENT_SUCCESS_TEST",
+    "details": "תשלום בדיקה אושר עבור מוצר: מוצר בדיקה 1",
+    "ip": "::1"
+  },
+  {
+    "id": "1777914851291",
+    "time": "2026-05-04T17:14:11.292Z",
+    "email": "admin@test.com",
+    "type": "PAYMENT_SUCCESS_TEST",
+    "details": "תשלום בדיקה אושר עבור מוצר: חבילת הורדות",
+    "ip": "::1"
+  },
+  {
+    "id": "9c9e6e07-a391-4f90-8613-e3e5fb9014ae",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T17:11:25.607Z"
+  },
+  {
+    "id": "9d060a82-0975-4de1-a844-31439d075bf5",
+    "type": "login",
+    "userId": "admin-001",
+    "details": "כניסה מוצלחת: admin@test.com",
+    "ip": "::1",
+    "timestamp": "2026-05-04T14:16:51.951Z"
+  },
+  {
+    "id": "3689fe46-9dae-49da-a86e-4e6bcc34e460",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-04T14:15:01.437Z"
+  },
+  {
+    "id": "3d11a7b2-8a05-4d90-b589-31a08c8233e0",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-03T20:25:14.600Z"
+  },
+  {
+    "id": "8c04d0aa-17a4-4ae0-be03-c5abcf42f093",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-03T20:25:13.160Z"
+  },
+  {
+    "id": "76290353-dfea-4f33-8378-4572e6037868",
+    "type": "login_fail",
+    "userId": "admin-001",
+    "details": "ניסיון כניסה נכשל: admin@test.com - סיסמה שגויה",
+    "ip": "::1",
+    "timestamp": "2026-05-03T20:25:07.776Z"
+  }
+]

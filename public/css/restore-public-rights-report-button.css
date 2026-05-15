@@ -1,0 +1,39 @@
+
+body.login-page .rights-report-public-link,
+body.login-page a[href*="rights-holder-report"],
+body.login-page a[href*="rights"],
+body.login-page a[href*="company-report"]{
+  display:inline-flex !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+}
+
+#public-rights-report-button{
+  position:fixed !important;
+  left:24px !important;
+  bottom:28px !important;
+  right:auto !important;
+  top:auto !important;
+  z-index:999998 !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  min-width:220px !important;
+  height:48px !important;
+  padding:0 18px !important;
+  border-radius:14px !important;
+  background:#06b6d4 !important;
+  color:#07313a !important;
+  font-weight:800 !important;
+  font-size:14px !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+}
+
+body.login-page #product-logo-manager,
+body.login-page #product-logo-manager-toggle,
+body.login-page .product-logo-upload-box{
+  display:none !important;
+}

@@ -1,0 +1,8 @@
+
+html, body{ overflow-x:hidden !important; }
+.floating-text,.absolute-text,.broken-text,.debug-text,.rtl-debug,.language-fragment{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}

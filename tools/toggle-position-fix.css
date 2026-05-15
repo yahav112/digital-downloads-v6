@@ -1,0 +1,29 @@
+/* FIX BROKEN TOGGLE POSITION */
+
+input[type="checkbox"],
+.toggle-switch,
+.switch,
+.toggle {
+    position: static !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    top: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+}
+
+.checkbox-row,
+.agreement-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    flex-direction: row !important;
+}
+
+form,
+.report-form,
+.form-container {
+    overflow: hidden !important;
+}

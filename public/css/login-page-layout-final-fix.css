@@ -1,0 +1,40 @@
+
+body.login-page #product-logo-manager,
+body.login-page #product-logo-manager-toggle,
+body.login-page .product-logo-upload-box,
+body.login-page .rights-report-public-link,
+body.login-page a[href*="rights-holder-report"]{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+body.login-page #language-switcher{
+  position:fixed !important;
+  right:24px !important;
+  left:auto !important;
+  bottom:28px !important;
+  top:auto !important;
+  z-index:999999 !important;
+  display:flex !important;
+  gap:8px !important;
+  direction:ltr !important;
+  background:rgba(15,20,35,.75) !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  border-radius:14px !important;
+  padding:8px !important;
+}
+
+body.login-page #language-switcher button{
+  min-width:76px !important;
+  height:34px !important;
+  border:0 !important;
+  border-radius:999px !important;
+  background:#fff !important;
+  color:#111 !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+  cursor:pointer !important;
+  white-space:nowrap !important;
+}

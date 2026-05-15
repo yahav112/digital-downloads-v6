@@ -1,0 +1,40 @@
+[
+  {
+    "id": "admin-001",
+    "email": "admin@test.com",
+    "password": "$2a$10$eG3JtBEyh6QWQpLxelm1C.uxEbyPKPP5GLYOgVx8uWHaiPSvYP/Mu",
+    "name": "מנהל ראשי",
+    "role": "admin",
+    "status": "approved",
+    "avatar": "/images/default-avatar.png",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "suspicious": false,
+    "purchases": [
+      "p1",
+      "p2"
+    ],
+    "paymentStatus": "שולם"
+  },
+  {
+    "id": "5dbda584-f64a-4f9a-89fc-332cb21fd4f0",
+    "name": "testuser1",
+    "email": "recx77796@gmail.com",
+    "password": "$2a$10$RhXV1eRQU6l/k/q9uPADOOfNOEk9x0IOaA3y0P8.G3n.M9U6NnTEq",
+    "role": "user",
+    "status": "approved",
+    "suspicious": false,
+    "avatar": "/avatars/4ae6d885-81a7-46bb-a15d-e09f86024380.jpg",
+    "createdAt": "2026-05-09T17:10:23.090Z"
+  },
+  {
+    "id": "bdb72d2d-68ca-4d67-841d-e8e354021ee4",
+    "name": "קובי",
+    "email": "yahav3412@gmail.com",
+    "password": "$2a$10$Q1vLotxJi/7lNNyiflgzGOlCQRhGINuMGTbo/YHZ.7ftWGXUUr9Mu",
+    "role": "user",
+    "status": "approved",
+    "suspicious": false,
+    "avatar": "/avatars/d0a4275e-b4b0-4901-890f-772bf1504161.jpg",
+    "createdAt": "2026-05-13T18:20:57.595Z"
+  }
+]

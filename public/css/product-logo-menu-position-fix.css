@@ -1,0 +1,57 @@
+
+/* Product Logo button: force it to behave like a normal admin menu item */
+
+#product-logo-manager.product-logo-menu-item-fixed{
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
+
+  width: 100% !important;
+  margin: 6px 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  direction: rtl !important;
+}
+
+#product-logo-manager.product-logo-menu-item-fixed #product-logo-manager-toggle{
+  width: 100% !important;
+  min-height: 42px !important;
+  padding: 10px 14px !important;
+
+  border: 0 !important;
+  border-radius: 12px !important;
+
+  background: transparent !important;
+  color: inherit !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+
+  text-align: right !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+#product-logo-manager.product-logo-menu-item-fixed #product-logo-manager-toggle:hover{
+  background: rgba(255,255,255,.08) !important;
+}
+
+#product-logo-manager.product-logo-menu-item-fixed #product-logo-manager-box{
+  width: 100% !important;
+  margin: 8px 0 10px 0 !important;
+  padding: 12px !important;
+  border-radius: 14px !important;
+  background: rgba(15,20,35,.96) !important;
+  border: 1px solid rgba(255,255,255,.15) !important;
+  color: white !important;
+  box-sizing: border-box !important;
+}
+
+#product-logo-manager:not(.product-logo-menu-item-fixed){
+  display: none !important;
+}

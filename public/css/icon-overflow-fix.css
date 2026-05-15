@@ -1,0 +1,28 @@
+
+/* SAFE ICON FIX - does not hide page content */
+
+/* Hide only known broken/floating icon classes */
+.floating-icon,
+.broken-icon,
+.absolute-icon,
+.debug-icon,
+.ghost-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Keep icons stable without clipping layout */
+svg,
+img,
+button i,
+.icon {
+  max-width: 100% !important;
+  transform: none !important;
+}
+
+/* IMPORTANT:
+   Do NOT use overflow:hidden on main-content/table/card/sidebar.
+   It breaks the page layout.
+*/

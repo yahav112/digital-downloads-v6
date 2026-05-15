@@ -1,0 +1,65 @@
+
+#language-switcher {
+  position: fixed !important;
+  left: 20px !important;
+  bottom: 20px !important;
+  right: auto !important;
+  top: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  z-index: 999999 !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 10px !important;
+  border-radius: 14px !important;
+  background: rgba(15,20,35,0.96) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  transform: none !important;
+  overflow: visible !important;
+  direction: ltr !important;
+}
+
+#language-switcher button {
+  min-width: 105px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #111111 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: 40px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+}
+
+.sidebar,
+aside,
+nav {
+  overflow: visible !important;
+}
+
+.rights-report-public-link,
+a[data-lang*="rights"],
+a[href*="rights-holder-report"],
+a[href*="report"] {
+  display: flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+body::before,
+body::after {
+  content: none !important;
+}
+
+body {
+  overflow-x: hidden !important;
+}

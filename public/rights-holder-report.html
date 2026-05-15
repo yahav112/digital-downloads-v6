@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דיווח בעל זכויות / חברה</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#07101f;color:#e5e7eb;padding:24px}
+.wrap{max-width:900px;margin:auto;background:#0f1b31;border:1px solid #24324d;border-radius:18px;padding:24px}
+h1{margin-top:0}
+p{color:#94a3b8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.full{grid-column:1/-1}
+label{display:block;margin-bottom:6px;color:#cbd5e1;font-weight:bold}
+input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #334155;background:#111827;color:#fff}
+textarea{min-height:110px}
+button{border:0;border-radius:12px;padding:13px 18px;background:#06b6d4;color:#00111a;font-weight:bold;cursor:pointer}
+.note{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);padding:12px;border-radius:12px;margin:16px 0;color:#fde68a}
+#msg{margin-top:15px;font-weight:bold;padding:10px;border-radius:10px;display:none}
+.success{display:block!important;background:rgba(34,197,94,.15);color:#86efac}
+.error{display:block!important;background:rgba(239,68,68,.15);color:#fecaca}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+
+<style id="rights-report-button-style-fix">
+.rights-report-public-link,
+a[href="/rights-holder-report"] {
+  position: fixed !important;
+  left: 18px !important;
+  bottom: 18px !important;
+  z-index: 99998 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 210px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 12px 18px !important;
+  border-radius: 14px !important;
+  background: #0ea5e9 !important;
+  color: #00111a !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.35) !important;
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+}
+.rights-report-public-link:hover,
+a[href="/rights-holder-report"]:hover {
+  background: #22d3ee !important;
+}
+</style>
+
+<link rel="stylesheet" href="/rights-report-form-fix.css">
+<link rel="stylesheet" href="/css/product-logo-upload-safe.css">\n<link rel="stylesheet" href="/css/product-logo-menu-position-fix.css">\n<link rel="stylesheet" href="/css/remove-broken-corner-text.css">\n<link rel="stylesheet" href="/css/rights-holder-report-broken-text-fix.css">\n<link rel="stylesheet" href="/css/global-site-text-cleanup-and-translation.css">\n<link rel="stylesheet" href="/css/icon-overflow-fix.css">
+</head>
+<body>
+<div class="wrap">
+  <h1 data-lang="rights_holder_report"></h1>
+  <p>טופס זה מיועד לבעלי זכויות יוצרים, חברות או נציגים מוסמכים בלבד.</p>
+  <div class="note">יש לצרף פרטים אמיתיים ומסמכי הוכחת בעלות/ייצוג. דיווחים חסרים עלולים להידחות.</div>
+
+  <form id="rightsForm" enctype="multipart/form-data">
+    <div class="grid">
+      <div><label>שם החברה *</label><input name="companyName" required></div>
+      <div><label>שם הנציג *</label><input name="representativeName" required></div>
+      <div><label data-lang="representative_role"></label><input name="role" placeholder="Legal / Owner / Manager"></div>
+      <div><label>אימייל עסקי *</label><input type="email" name="businessEmail" required></div>
+      <div><label data-lang="company_website"></label><input name="companyWebsite" placeholder="https://example.com"></div>
+      <div><label data-lang="official_domain"></label><input name="officialDomain" placeholder="example.com"></div>
+      <div><label>שם המוצר / הקובץ המדווח *</label><input name="productName" required></div>
+      <div><label>קישור למוצר באתר *</label><input name="productUrl" required placeholder="https://..."></div>
+      <div><label data-lang="right_type"></label>
+        <select name="rightType">
+          <option value="software">תוכנה</option>
+          <option value="music">מוזיקה</option>
+          <option value="image">תמונה</option>
+          <option value="video">וידאו</option>
+          <option value="document">מסמך</option>
+          <option value="other">אחר</option>
+        </select>
+      </div>
+      <div><label data-lang="proof_documents"></label><input type="file" name="proofFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx"></div>
+      <div class="full"><label data-lang="request_details"></label><textarea name="description" placeholder="כתוב כאן מה הבעיה, מה הזכות שלך, ומה אתה מבקש להסיר..."></textarea></div>
+      <div class="full"><label><input type="checkbox" name="declaration" required style="width:auto"> אני מצהיר/ה שאני בעל הזכויות או נציג מוסמך של בעל הזכויות *</label></div>
+      <div class="full"><label>חתימה / שם מלא *</label><input name="signature" required></div>
+    </div>
+    <br>
+    <button type="submit" data-lang="submit_report">שלח דיווח רשמי</button>
+  </form>
+  <div id="msg"></div>
+</div>
+
+<script>
+document.getElementById('rightsForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.className = '';
+  msg.style.display = 'block';
+  msg.textContent = 'שולח...';
+
+  try {
+    const res = await fetch('/rights-holder-report', { method: 'POST', body: new FormData(e.target) });
+    const data = await res.json();
+
+    if (data.success) {
+      msg.className = 'success';
+      msg.textContent = data.message || 'הדיווח נשלח בהצלחה';
+      e.target.reset();
+    } else {
+      msg.className = 'error';
+      msg.textContent = data.message || 'שגיאה בשליחה';
+    }
+  } catch (err) {
+    msg.className = 'error';
+    msg.textContent = 'שגיאה בחיבור לשרת';
+  }
+});
+</script>
+\n
+<script id="rights-report-button-text-fix">
+(function(){
+  function fixRightsButton(){
+    var links = document.querySelectorAll('a[href="/rights-holder-report"], .rights-report-public-link');
+    links.forEach(function(a){
+      a.classList.add('rights-report-public-link');
+      if(!a.textContent || !a.textContent.trim()){
+        a.textContent = 'דיווח בעל זכויות / חברה';
+      }
+      a.style.position = 'fixed';
+      a.style.left = '18px';
+      a.style.bottom = '18px';
+      a.style.zIndex = '99998';
+      a.style.width = 'auto';
+      a.style.minWidth = '210px';
+      a.style.height = 'auto';
+      a.style.minHeight = '44px';
+      a.style.borderRadius = '14px';
+      a.style.padding = '12px 18px';
+      a.style.whiteSpace = 'nowrap';
+      a.style.overflow = 'visible';
+      a.style.display = 'inline-flex';
+      a.style.alignItems = 'center';
+      a.style.justifyContent = 'center';
+    });
+  }
+  window.addEventListener('DOMContentLoaded', fixRightsButton);
+  setTimeout(fixRightsButton, 300);
+  setTimeout(fixRightsButton, 1000);
+})();
+</script>
+
+<script src="/js/force-rights-submit-text.js"></script>
+<script src="/js/clean-full-language-switcher.js"></script>
+<script src="/js/admin-sidebar-force-english.js"></script>\n<script src="/js/product-logo-upload-safe.js"></script>\n<script src="/js/product-logo-menu-position-fix.js"></script>\n
+\n
+<script src="/js/global-site-text-cleanup-and-translation.js"></script>\n<script src="/js/icon-overflow-fix.js"></script>
+<script src="/js/admin-avatar-fix.js"></script>
+</body>
+</html>

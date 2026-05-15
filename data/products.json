@@ -1,0 +1,30 @@
+[
+  {
+    "id": "p1",
+    "name": "מוצר בדיקה 1",
+    "price": 49,
+    "description": "קובץ דיגיטלי לבדיקה. נפתח רק אחרי תשלום.",
+    "status": "active",
+    "downloadFile": "demo-file-1.txt"
+  },
+  {
+    "id": "p2",
+    "name": "חבילת הורדות",
+    "price": 99,
+    "description": "חבילה דיגיטלית לבדיקה.",
+    "status": "active",
+    "downloadFile": "demo-pack.txt"
+  },
+  {
+    "id": "e60b16aa-9194-48b1-bfba-70fb4813d545",
+    "name": "מוזיקה",
+    "description": "קובץ לבדיקה ",
+    "price": 49,
+    "category": "כללי",
+    "filename": "919d6ca1-99db-43ad-a197-9d8041a491b7-yavxxx.wav",
+    "originalName": "yavxxx.wav",
+    "fileSize": "11.63MB",
+    "active": true,
+    "createdAt": "2026-05-05T12:48:59.411Z"
+  }
+]

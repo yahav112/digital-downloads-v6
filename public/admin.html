@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Downloads – פאנל מנהל</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#060a10;--surface:#0b1120;--surface2:#0f1929;--border:#1a2840;
+    --accent:#00d4ff;--accent2:#7c3aed;--text:#e2e8f0;--muted:#64748b;
+    --success:#10b981;--warning:#f59e0b;--error:#ef4444;--admin:#f59e0b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 40% at 30% -10%,rgba(124,58,237,0.1) 0%,transparent 60%);pointer-events:none;z-index:0;}
+
+  /* Sidebar */
+  .sidebar{position:fixed;right:0;top:0;bottom:0;width:260px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+  .sidebar-logo{padding:22px 20px;border-bottom:1px solid var(--border);flex-shrink:0;}
+  .logo-row{display:flex;align-items:center;gap:12px;}
+  .logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--admin),#d97706);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 0 20px rgba(245,158,11,0.25);flex-shrink:0;}
+  .logo-text{font-size:15px;font-weight:700;}
+  .admin-badge{font-size:10px;background:rgba(245,158,11,0.15);color:var(--admin);padding:2px 8px;border-radius:20px;font-weight:600;margin-top:3px;display:inline-block;}
+  nav{flex:1;padding:12px;}
+  .nav-section{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:12px 14px 6px;}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);transition:all 0.2s;margin-bottom:2px;user-select:none;}
+  .nav-item:hover{background:rgba(255,255,255,0.05);color:var(--text);}
+  .nav-item.active{background:rgba(245,158,11,0.1);color:var(--admin);}
+  .nav-icon{font-size:17px;width:22px;text-align:center;flex-shrink:0;}
+  .nav-badge{margin-right:auto;background:var(--error);color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;}
+  .sidebar-footer{padding:16px 12px;border-top:1px solid var(--border);flex-shrink:0;}
+  .btn-logout{width:100%;padding:10px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:8px;cursor:pointer;font-family:'Heebo',sans-serif;font-size:14px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .btn-logout:hover{border-color:var(--error);color:var(--error);}
+
+  /* Main */
+  .main{margin-right:260px;padding:32px;min-height:100vh;position:relative;z-index:1;}
+  .page{display:none;}
+  .page.active{display:block;animation:fadeIn 0.2s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .page-title{font-size:26px;font-weight:700;letter-spacing:-0.5px;margin-bottom:6px;}
+  .page-subtitle{color:var(--muted);font-size:14px;margin-bottom:28px;}
+
+  /* Stats */
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;position:relative;overflow:hidden;}
+  .stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .stat-blue::after{background:linear-gradient(90deg,var(--accent),#0099bb);}
+  .stat-purple::after{background:linear-gradient(90deg,var(--accent2),#9f67ff);}
+  .stat-green::after{background:linear-gradient(90deg,var(--success),#059669);}
+  .stat-yellow::after{background:linear-gradient(90deg,var(--warning),#d97706);}
+  .stat-label{font-size:12px;color:var(--muted);margin-bottom:6px;}
+  .stat-value{font-size:32px;font-weight:700;}
+  .stat-icon{position:absolute;top:16px;left:16px;font-size:32px;opacity:0.1;}
+
+  /* Financial stats */
+  .fin-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px;}
+  .fin-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;position:relative;overflow:hidden;}
+  .fin-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+  .fin-revenue::after{background:linear-gradient(90deg,#10b981,#059669);}
+  .fin-pending-c::after{background:linear-gradient(90deg,#f59e0b,#d97706);}
+  .fin-unpaid-c::after{background:linear-gradient(90deg,#ef4444,#dc2626);}
+  .fin-count-c::after{background:linear-gradient(90deg,#00d4ff,#0099bb);}
+  .fin-total-c::after{background:linear-gradient(90deg,#7c3aed,#6d28d9);}
+  .fin-label{font-size:11px;color:var(--muted);margin-bottom:6px;}
+  .fin-value{font-size:24px;font-weight:700;}
+  .fin-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+
+  /* Table */
+  .table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
+  .table-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .table-title{font-size:16px;font-weight:600;flex:1;}
+  table{width:100%;border-collapse:collapse;}
+  thead{background:rgba(255,255,255,0.03);}
+  th{padding:12px 16px;text-align:right;font-size:12px;color:var(--muted);font-weight:500;}
+  td{padding:12px 16px;font-size:14px;border-top:1px solid var(--border);vertical-align:middle;}
+  tr:hover td{background:rgba(255,255,255,0.015);}
+  .avatar-sm{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--border);}
+  .user-info{display:flex;align-items:center;gap:10px;}
+  .uname{font-weight:600;font-size:14px;}
+  .uemail{font-size:12px;color:var(--muted);}
+
+  /* Pills */
+  .pill{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;}
+  .pill-approved{background:rgba(16,185,129,0.15);color:#6ee7b7;}
+  .pill-pending{background:rgba(245,158,11,0.15);color:#fcd34d;}
+  .pill-blocked{background:rgba(239,68,68,0.15);color:#fca5a5;}
+  .pill-paid{background:rgba(16,185,129,0.15);color:#6ee7b7;}
+  .pill-unpaid{background:rgba(239,68,68,0.15);color:#fca5a5;}
+  .pill-admin{background:rgba(245,158,11,0.15);color:#fcd34d;}
+  .pill-user{background:rgba(100,116,139,0.15);color:var(--muted);}
+  .pill-new{background:rgba(0,212,255,0.12);color:#67e8f9;}
+  .pill-in_progress{background:rgba(245,158,11,0.12);color:#fcd34d;}
+  .pill-closed{background:rgba(100,116,139,0.15);color:var(--muted);}
+  .pill-rtype{background:rgba(124,58,237,0.12);color:#c4b5fd;}
+
+  /* Buttons */
+  .btn{padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-family:'Heebo',sans-serif;font-size:14px;font-weight:600;transition:all 0.2s;}
+  .btn-primary{background:linear-gradient(135deg,var(--admin),#d97706);color:#000;}
+  .btn-primary:hover{opacity:0.9;box-shadow:0 4px 15px rgba(245,158,11,0.3);}
+  .btn-danger{background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);}
+  .btn-danger:hover{background:rgba(239,68,68,0.25);}
+  .btn-xs{padding:5px 11px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:6px;cursor:pointer;font-family:'Heebo',sans-serif;font-size:12px;transition:all 0.15s;white-space:nowrap;}
+  .btn-xs:hover{border-color:var(--accent);color:var(--accent);}
+  .btn-xs.danger:hover{border-color:var(--error);color:var(--error);}
+  .btn-xs.success:hover{border-color:var(--success);color:var(--success);}
+  .btn-xs.warn:hover{border-color:var(--warning);color:var(--warning);}
+  .btn-export{padding:7px 14px;border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:8px;cursor:pointer;font-family:'Heebo',sans-serif;font-size:13px;transition:all 0.2s;}
+  .btn-export:hover{border-color:var(--success);color:var(--success);}
+
+  /* Form */
+  .form-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:24px;}
+  .form-title{font-size:16px;font-weight:600;margin-bottom:20px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-group{display:flex;flex-direction:column;gap:6px;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:13px;color:var(--muted);}
+  input,textarea,select{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'Heebo',sans-serif;font-size:14px;outline:none;transition:all 0.2s;}
+  input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,255,0.08);}
+  select option{background:var(--surface2);}
+  textarea{resize:vertical;min-height:80px;}
+
+  /* Filters */
+  .filter-row{display:flex;gap:6px;flex-wrap:wrap;}
+  .filter-btn{padding:5px 13px;border:1px solid var(--border);background:transparent;border-radius:20px;font-size:12px;cursor:pointer;font-family:'Heebo',sans-serif;color:var(--muted);transition:all 0.2s;}
+  .filter-btn.active,.filter-btn:hover{border-color:var(--admin);color:var(--admin);background:rgba(245,158,11,0.05);}
+  .select-group{display:flex;align-items:center;gap:8px;}
+  .select-group select{flex:1;}
+  .search-input{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:7px 13px;color:var(--text);font-family:'Heebo',sans-serif;font-size:14px;outline:none;width:200px;}
+  .search-input:focus{border-color:var(--accent);}
+
+  /* Logs */
+  .log-entry{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;font-size:13px;}
+  .log-entry:last-child{border-bottom:none;}
+  .log-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+  .log-type{font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;}
+  .log-details{color:var(--muted);}
+  .log-time{font-size:11px;color:var(--muted);margin-right:auto;white-space:nowrap;}
+  .log-register{color:var(--accent);}.log-login{color:var(--success);}.log-login_fail{color:var(--error);}
+  .log-download{color:#a78bfa;}.log-blocked{color:var(--error);}.log-admin_update{color:var(--warning);}
+  .log-purchase{color:var(--success);}.log-report{color:#f472b6;}
+
+  /* Actions */
+  .actions{display:flex;gap:5px;flex-wrap:wrap;}
+
+  /* Toast */
+  .toast-container{position:fixed;bottom:24px;left:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+  .toast{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 20px;font-size:14px;min-width:280px;box-shadow:0 8px 30px rgba(0,0,0,0.4);animation:slideIn 0.3s ease;display:flex;align-items:center;gap:10px;}
+  @keyframes slideIn{from{transform:translateX(-20px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  .toast.success{border-color:rgba(16,185,129,0.3);}.toast.error{border-color:rgba(239,68,68,0.3);}
+
+  /* Misc */
+  .empty-state{padding:48px;text-align:center;color:var(--muted);}
+  .empty-icon{font-size:40px;margin-bottom:12px;}
+  .desc-cell{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:13px;}
+
+  /* DMCA-specific */
+  .pill-new{background:rgba(0,212,255,0.12);color:#67e8f9;}
+  .pill-resolved{background:rgba(16,185,129,0.15);color:#6ee7b7;}
+  .pill-rejected{background:rgba(239,68,68,0.15);color:#fca5a5;}
+  .dmca-badge{
+    display:inline-flex;align-items:center;gap:5px;
+    background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.25);
+    color:#fca5a5;font-size:11px;font-weight:600;padding:3px 10px;
+    border-radius:20px;letter-spacing:0.3px;
+  }
+  .proof-cell{
+    max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-size:13px;color:var(--muted);cursor:help;
+  }
+  .dmca-info{display:flex;flex-direction:column;gap:2px;}
+  .dmca-company{font-weight:600;font-size:14px;}
+  .dmca-person{font-size:12px;color:var(--muted);}
+  .dmca-email-cell{font-size:13px;color:var(--accent);}
+
+  /* Anti-spam panel */
+  .spam-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px;}
+  .spam-panel-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+  .spam-panel-title{font-size:15px;font-weight:600;flex:1;}
+  .spam-empty{padding:20px 24px;color:var(--muted);font-size:13px;}
+  .spam-list{padding:0;}
+  .spam-item{
+    padding:12px 20px;border-bottom:1px solid var(--border);
+    display:flex;align-items:center;gap:12px;font-size:13px;
+  }
+  .spam-item:last-child{border-bottom:none;}
+  .spam-key{font-weight:600;flex:1;font-family:monospace;font-size:13px;}
+  .spam-until{color:var(--warning);font-size:12px;white-space:nowrap;}
+  .spam-badge-email{background:rgba(220,38,38,0.15);color:#fca5a5;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;}
+  .spam-badge-ip{background:rgba(124,58,237,0.15);color:#c4b5fd;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;}
+</style>
+
+<style id="rights-report-button-style-fix">
+.rights-report-public-link,
+a[href="/rights-holder-report"] {
+  position: fixed !important;
+  left: 18px !important;
+  bottom: 18px !important;
+  z-index: 99998 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  min-width: 210px !important;
+  height: auto !important;
+  min-height: 44px !important;
+  padding: 12px 18px !important;
+  border-radius: 14px !important;
+  background: #0ea5e9 !important;
+  color: #00111a !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  line-height: 1.2 !important;
+  text-align: center !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  box-shadow: 0 8px 25px rgba(0,0,0,.35) !important;
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+}
+.rights-report-public-link:hover,
+a[href="/rights-holder-report"]:hover {
+  background: #22d3ee !important;
+}
+</style>
+
+<link rel="stylesheet" href="/rights-report-form-fix.css">
+<link rel="stylesheet" href="/css/product-logo-upload-safe.css">\n<link rel="stylesheet" href="/css/product-logo-menu-position-fix.css">\n<link rel="stylesheet" href="/css/remove-broken-corner-text.css">\n<link rel="stylesheet" href="/css/rights-holder-report-broken-text-fix.css">\n<link rel="stylesheet" href="/css/admin-english-broken-text-cleaner.css">\n<link rel="stylesheet" href="/css/global-site-text-cleanup-and-translation.css">\n<link rel="stylesheet" href="/css/icon-overflow-fix.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-row">
+      <div class="logo-icon">⚡</div>
+      <div><div class="logo-text">Digital Downloads</div><span class="admin-badge">ADMIN PANEL</span></div>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-section">סקירה כללית</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">📊</span> לוח בקרה</div>
+
+    <div class="nav-section">ניהול</div>
+    <div class="nav-item" onclick="showPage('users',this)">
+      <span class="nav-icon">👥</span> משתמשים
+      <span class="nav-badge" id="pendingCount" style="display:none">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('payments',this)"><span class="nav-icon">💰</span> תשלומים</div>
+    <div class="nav-item" onclick="showPage('products',this)"><span class="nav-icon">📦</span> מוצרים</div>
+
+    <div class="nav-section">דוחות</div>
+    <div class="nav-item" onclick="showPage('financial',this)"><span class="nav-icon">📈</span> דוחות כספיים</div>
+    <div class="nav-item" onclick="showPage('userreports',this)">
+      <span class="nav-icon">🚩</span> דיווחים
+      <span class="nav-badge" id="reportsCount" style="display:none">0</span>
+    </div>
+
+    <div class="nav-section">מערכת</div>
+    <div class="nav-item" onclick="showPage('dmca',this)">
+      <span class="nav-icon">⚖</span> זכויות יוצרים
+      <span class="nav-badge" id="dmcaCount" style="display:none">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('rightsreports',this)">
+      <span class="nav-icon">🏢</span> דיווחי חברות
+      <span class="nav-badge" id="rightsCount" style="display:none">0</span>
+    </div>
+    <div class="nav-item" onclick="showPage('logs',this)"><span class="nav-icon">📋</span> לוגים</div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn-logout" onclick="window.location='/logout'">🚪 יציאה</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Dashboard -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-title" data-lang="dashboard"></div>
+    <div class="page-subtitle">סיכום כללי של המערכת</div>
+    <div class="stats-grid">
+      <div class="stat-card stat-blue"><div class="stat-icon">👥</div><div class="stat-label">סה"כ משתמשים</div><div class="stat-value" id="s-total">—</div></div>
+      <div class="stat-card stat-yellow"><div class="stat-icon">⏳</div><div class="stat-label">ממתינים לאישור</div><div class="stat-value" id="s-pending">—</div></div>
+      <div class="stat-card stat-green"><div class="stat-icon">💳</div><div class="stat-label">תשלומים שאושרו</div><div class="stat-value" id="s-paid">—</div></div>
+      <div class="stat-card stat-purple"><div class="stat-icon">📦</div><div class="stat-label">סה"כ מוצרים</div><div class="stat-value" id="s-products">—</div></div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-header"><div class="table-title">פעילות אחרונה</div></div>
+      <div id="recentLogs"></div>
+    </div>
+  </div>
+
+  <!-- Users -->
+  <div class="page" id="page-users">
+    <div class="page-title">ניהול משתמשים</div>
+    <div class="page-subtitle">אישור, חסימה וניהול הרשאות משתמשים</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">כל המשתמשים</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterUsers('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterUsers('pending',this)">ממתינים</button>
+          <button class="filter-btn" onclick="filterUsers('approved',this)">מאושרים</button>
+          <button class="filter-btn" onclick="filterUsers('blocked',this)">חסומים</button>
+          <button class="filter-btn" onclick="filterUsers('suspicious',this)">חשודים</button>
+        </div>
+        <input class="search-input" id="userSearch" placeholder="חיפוש..." oninput="renderUsers()">
+      </div>
+      <table><thead><tr><th data-lang="user"></th><th data-lang="status"></th><th>תפקיד</th><th data-lang="register"></th><th data-lang="actions"></th></tr></thead>
+      <tbody id="usersBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Payments -->
+  <div class="page" id="page-payments">
+    <div class="page-title">ניהול תשלומים</div>
+    <div class="page-subtitle">אישור ועדכון סטטוס תשלומים</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">כל התשלומים</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterPayments('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterPayments('pending',this)">ממתינים</button>
+          <button class="filter-btn" onclick="filterPayments('paid',this)">שולמו</button>
+          <button class="filter-btn" onclick="filterPayments('unpaid',this)">לא שולמו</button>
+        </div>
+      </div>
+      <table><thead><tr><th data-lang="user"></th><th data-lang="product"></th><th data-lang="amount"></th><th data-lang="status"></th><th data-lang="date"></th><th>עדכון</th><th>מחיקה</th></tr></thead>
+      <tbody id="paymentsBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <div class="page" id="page-products">
+    <div class="page-title">ניהול מוצרים</div>
+    <div class="page-subtitle">הוספה, עדכון ומחיקת מוצרים דיגיטליים</div>
+    <div class="form-card">
+      <div class="form-title">➕ הוספת מוצר חדש</div>
+      <form id="addProductForm" enctype="multipart/form-data">
+        <div class="form-grid">
+          <div class="form-group"><label>שם המוצר</label><input type="text" name="name" required placeholder="שם המוצר"></div>
+          <div class="form-group"><label>מחיר (₪)</label><input type="number" name="price" step="0.01" min="0" required placeholder="49.99"></div>
+          <div class="form-group"><label>קטגוריה</label>
+            <select name="category"><option>כללי</option><option>תמונות</option><option>עיצוב</option><option>קורסים</option><option>תוכנה</option><option>מוזיקה</option></select>
+          </div>
+          <div class="form-group"><label>קובץ להורדה</label><input type="file" name="file"></div>
+          <div class="form-group full"><label>תיאור</label><textarea name="description" placeholder="תיאור המוצר..."></textarea></div>
+        </div>
+        <div style="margin-top:16px"><button type="submit" class="btn btn-primary">הוסף מוצר</button></div>
+      </form>
+    </div>
+    <div class="table-wrap">
+      <div class="table-header"><div class="table-title">כל המוצרים</div></div>
+      <table><thead><tr><th data-lang="name"></th><th>קטגוריה</th><th>מחיר</th><th>גודל</th><th data-lang="status"></th><th data-lang="actions"></th></tr></thead>
+      <tbody id="productsBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Financial Reports -->
+  <div class="page" id="page-financial">
+    <div class="page-title" data-lang="financial_reports"></div>
+    <div class="page-subtitle">סיכום הכנסות ומעקב עסקאות מלא</div>
+    <div class="fin-stats">
+      <div class="fin-card fin-revenue"><div class="fin-label">סה"כ הכנסות (שולם)</div><div class="fin-value" id="fin-revenue">—</div><div class="fin-sub">₪ שאושרו</div></div>
+      <div class="fin-card fin-pending-c"><div class="fin-label">בהמתנה לגביה</div><div class="fin-value" id="fin-pending-rev">—</div><div class="fin-sub">₪ ממתינים</div></div>
+      <div class="fin-card fin-count-c"><div class="fin-label">תשלומים שולמו</div><div class="fin-value" id="fin-paid-count">—</div><div class="fin-sub">עסקאות</div></div>
+      <div class="fin-card fin-pending-c"><div class="fin-label">ממתינים לאישור</div><div class="fin-value" id="fin-pending-count">—</div><div class="fin-sub">עסקאות</div></div>
+      <div class="fin-card fin-unpaid-c"><div class="fin-label">לא שולמו</div><div class="fin-value" id="fin-unpaid-count">—</div><div class="fin-sub">עסקאות</div></div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">כל העסקאות</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterFinancial('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterFinancial('paid',this)" data-lang="paid"></button>
+          <button class="filter-btn" onclick="filterFinancial('pending',this)" data-lang="pending"></button>
+          <button class="filter-btn" onclick="filterFinancial('unpaid',this)">לא שולם</button>
+        </div>
+        <button class="btn-export" onclick="exportFinancialCSV()">⬇ ייצוא CSV</button>
+      </div>
+      <table><thead><tr><th data-lang="user"></th><th data-lang="email"></th><th data-lang="product"></th><th>מחיר</th><th data-lang="status"></th><th data-lang="date"></th></tr></thead>
+      <tbody id="financialBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- User Reports (admin) -->
+  <div class="page" id="page-userreports">
+    <div class="page-title">ניהול דיווחים</div>
+    <div class="page-subtitle">דיווחים שנשלחו על ידי משתמשים – סיווג וטיפול</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">כל הדיווחים</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterReports('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterReports('new',this)" data-lang="new"></button>
+          <button class="filter-btn" onclick="filterReports('in_progress',this)" data-lang="in_progress"></button>
+          <button class="filter-btn" onclick="filterReports('closed',this)">נסגר</button>
+        </div>
+      </div>
+      <table><thead><tr><th data-lang="date"></th><th data-lang="user"></th><th data-lang="email"></th><th>סוג דיווח</th><th>תיאור</th><th data-lang="status"></th><th data-lang="actions"></th></tr></thead>
+      <tbody id="reportsBody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- Logs -->
+  <div class="page" id="page-logs">
+    <div class="page-title">לוגי מערכת</div>
+    <div class="page-subtitle">רישום כל הפעולות במערכת</div>
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">פעילות מערכת</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterLogs('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterLogs('register',this)">הרשמות</button>
+          <button class="filter-btn" onclick="filterLogs('login',this)">כניסות</button>
+          <button class="filter-btn" onclick="filterLogs('login_fail',this)">כישלונות</button>
+          <button class="filter-btn" onclick="filterLogs('download',this)">הורדות</button>
+          <button class="filter-btn" onclick="filterLogs('blocked',this)">חסימות</button>
+          <button class="filter-btn" onclick="filterLogs('report',this)" data-lang="reports"></button>
+        </div>
+        <button class="btn btn-danger" onclick="clearLogs()" style="padding:7px 14px;font-size:13px">🗑 נקה לוגים</button>
+      </div>
+      <div id="logsContainer"></div>
+    </div>
+  </div>
+
+  <!-- DMCA Reports -->
+  <div class="page" id="page-dmca">
+    <div class="page-title">דיווחי זכויות יוצרים (DMCA)</div>
+    <div class="page-subtitle">תלונות שהוגשו על הפרת זכויות יוצרים – טיפול ומעקב</div>
+
+    <div style="background:rgba(220,38,38,0.07);border:1px solid rgba(220,38,38,0.2);border-radius:10px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:flex-start;gap:12px;">
+      <span style="font-size:18px;flex-shrink:0;">⚖</span>
+      <div style="font-size:13px;color:#fca5a5;line-height:1.6;">
+        <strong style="color:#fecaca;display:block;margin-bottom:2px">שים לב — פעולות DMCA הן בלתי הפיכות</strong>
+        לחיצה על "אשר והסר מוצר" תמחק את המוצר המתאים לצמיתות ותשנה את סטטוס הדיווח ל"טופל".
+        פעולה זו נרשמת בלוגים. דחייה אינה מוחקת את הדיווח.
+      </div>
+    </div>
+
+    <!-- Anti-spam panel -->
+    <div class="spam-panel" id="spamPanel">
+      <div class="spam-panel-header">
+        <span style="font-size:18px;">🛡</span>
+        <div class="spam-panel-title">חסימות Anti-Spam פעילות</div>
+        <button class="btn-export" onclick="loadSpamStatus()">↻ רענן</button>
+      </div>
+      <div id="spamContent"><div class="spam-empty">טוען...</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">כל דיווחי ה-DMCA</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterDmca('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterDmca('new',this)" data-lang="new"></button>
+          <button class="filter-btn" onclick="filterDmca('resolved',this)">טופל</button>
+          <button class="filter-btn" onclick="filterDmca('rejected',this)" data-lang="rejected"></button>
+        </div>
+        <a href="/dmca-report.html" target="_blank" style="padding:7px 14px;border:1px solid rgba(220,38,38,0.3);background:transparent;color:#fca5a5;border-radius:8px;font-size:13px;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.background='rgba(220,38,38,0.1)'" onmouseout="this.style.background='transparent'">⬡ עמוד ציבורי</a>
+      </div>
+      <table>
+        <thead><tr>
+          <th data-lang="date"></th>
+          <th>חברה / מגיש</th>
+          <th data-lang="email"></th>
+          <th>מוצר שנטען</th>
+          <th>קישור</th>
+          <th>הוכחת בעלות</th>
+          <th data-lang="status"></th>
+          <th data-lang="actions"></th>
+        </tr></thead>
+        <tbody id="dmcaBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- Rights Holder Reports -->
+  <div class="page" id="page-rightsreports">
+    <div class="page-title">דיווחי בעלי זכויות / חברות</div>
+    <div class="page-subtitle">בקשות רשמיות מחברות ובעלי זכויות יוצרים</div>
+
+    <div style="background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:14px 18px;margin-bottom:24px;display:flex;align-items:flex-start;gap:12px;">
+      <span style="font-size:18px;flex-shrink:0;">🏢</span>
+      <div style="font-size:13px;color:#bae6fd;line-height:1.6;">
+        הטופס הציבורי לחברות נמצא כאן:
+        <a href="/rights-holder-report" target="_blank" style="color:#67e8f9">פתיחת טופס דיווח חברה</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-header">
+        <div class="table-title">כל דיווחי החברות</div>
+        <div class="filter-row">
+          <button class="filter-btn active" onclick="filterRightsReports('all',this)" data-lang="all"></button>
+          <button class="filter-btn" onclick="filterRightsReports('new',this)" data-lang="new"></button>
+          <button class="filter-btn" onclick="filterRightsReports('in_progress',this)" data-lang="in_progress"></button>
+          <button class="filter-btn" onclick="filterRightsReports('resolved',this)">טופל</button>
+          <button class="filter-btn" onclick="filterRightsReports('rejected',this)" data-lang="rejected"></button>
+        </div>
+      </div>
+      <table>
+        <thead><tr>
+          <th data-lang="date"></th><th>חברה</th><th>נציג</th><th data-lang="email"></th><th data-lang="product"></th><th>קישור</th><th>מסמכים</th><th data-lang="status"></th><th data-lang="actions"></th>
+        </tr></thead>
+        <tbody id="rightsReportsBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /.main -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+  // State
+  let allUsers=[], allPayments=[], allProducts=[], allLogs=[];
+  let allFinancialRows=[], allReports=[], allDmca=[], allRightsReports=[];
+  let userFilter='all', paymentFilter='all', logFilter='all';
+  let financialFilter='all', reportsFilter='all', dmcaFilter='all', rightsFilter='all';
+
+  // Toast
+  function toast(msg, type='success') {
+    const c=document.getElementById('toastContainer');
+    const t=document.createElement('div');
+    t.className=`toast ${type}`;
+    t.innerHTML=(type==='success'?'✅ ':'❌ ')+msg;
+    c.appendChild(t); setTimeout(()=>t.remove(),3500);
+  }
+
+  // Router
+  function showPage(name, el) {
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+    document.getElementById('page-'+name).classList.add('active');
+    if(el) el.classList.add('active');
+    if(name==='dashboard')   loadStats();
+    if(name==='users')       loadUsers();
+    if(name==='payments')    loadPayments();
+    if(name==='products')    loadProducts();
+    if(name==='financial')   loadFinancial();
+    if(name==='userreports') loadReports();
+    if(name==='dmca')        loadDmca();
+    if(name==='rightsreports') loadRightsReports();
+    if(name==='logs')        loadLogs();
+  }
+
+  // ── DASHBOARD ──
+  async function loadStats() {
+    const res=await fetch('/admin/api/stats');
+    const d=await res.json();
+    document.getElementById('s-total').textContent=d.totalUsers;
+    document.getElementById('s-pending').textContent=d.pendingUsers;
+    document.getElementById('s-paid').textContent=d.paidPayments;
+    document.getElementById('s-products').textContent=d.totalProducts;
+    if(d.pendingUsers>0){const b=document.getElementById('pendingCount');b.style.display='inline';b.textContent=d.pendingUsers;}
+    if(d.newReports>0){const rb=document.getElementById('reportsCount');rb.style.display='inline';rb.textContent=d.newReports;}
+    if(d.newDmca>0){const db=document.getElementById('dmcaCount');db.style.display='inline';db.textContent=d.newDmca;}
+    if(d.newRights>0){const rb2=document.getElementById('rightsCount');rb2.style.display='inline';rb2.textContent=d.newRights;}
+    const icons={register:'🆕',login:'✅',login_fail:'❌',download:'⬇',blocked:'🚫',admin_update:'⚡',purchase:'💳',report:'🚩',DMCA_REPORT:'⚖'};
+    const colors={register:'log-register',login:'log-login',login_fail:'log-login_fail',download:'log-download',blocked:'log-blocked',admin_update:'log-admin_update',purchase:'log-login',report:'log-report',DMCA_REPORT:'log-blocked'};
+    document.getElementById('recentLogs').innerHTML=(d.recentLogs||[]).map(l=>`
+      <div class="log-entry">
+        <div class="log-icon">${icons[l.type]||'📝'}</div>
+        <div><div class="log-type ${colors[l.type]||''}">${l.type}</div><div class="log-details">${l.details}</div></div>
+        <div class="log-time">${new Date(l.timestamp).toLocaleString('he-IL')}</div>
+      </div>`).join('')||'<div class="empty-state"><div class="empty-icon">📋</div><p>אין פעילות עדיין</p></div>';
+  }
+
+  // ── USERS ──
+  async function loadUsers(){const res=await fetch('/admin/api/users');allUsers=await res.json();renderUsers();}
+  function filterUsers(f,el){userFilter=f;document.querySelectorAll('#page-users .filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderUsers();}
+  function renderUsers(){
+    const search=document.getElementById('userSearch').value.toLowerCase();
+    const users=allUsers.filter(u=>{
+      if(search&&!u.name?.toLowerCase().includes(search)&&!u.email?.toLowerCase().includes(search))return false;
+      if(userFilter==='all')return true;
+      if(userFilter==='suspicious')return u.suspicious;
+      return u.status===userFilter;
+    });
+    const tbody=document.getElementById('usersBody');
+    if(!users.length){tbody.innerHTML='<tr><td colspan="5" class="empty-state"><div class="empty-icon">👥</div><p>אין משתמשים</p></td></tr>';return;}
+    tbody.innerHTML=users.map(u=>`
+      <tr>
+        <td><div class="user-info">
+          <img class="avatar-sm" src="${u.avatar||'/images/default-avatar.png'}" onerror="this.src='/images/default-avatar.png'">
+          <div><div class="uname">${u.name} ${u.suspicious?'<span style="color:var(--error);font-size:11px">⚠ חשוד</span>':''}</div><div class="uemail">${u.email}</div></div>
+        </div></td>
+        <td><span class="pill pill-${u.status}">${{approved:'מאושר',pending:'ממתין',blocked:'חסום'}[u.status]||u.status}</span></td>
+        <td><span class="pill ${u.role==='admin'?'pill-admin':'pill-user'}">${u.role==='admin'?'מנהל':'משתמש'}</span></td>
+        <td style="color:var(--muted);font-size:13px">${new Date(u.createdAt).toLocaleDateString('he-IL')}</td>
+        <td><div class="actions">
+          ${u.status!=='approved'?`<button class="btn-xs success" onclick="setStatus('${u.id}','approved')">✅ אשר</button>`:''}
+          ${u.status!=='blocked'?`<button class="btn-xs danger" onclick="setStatus('${u.id}','blocked')">🚫 חסום</button>`:''}
+          ${u.status!=='pending'?`<button class="btn-xs" onclick="setStatus('${u.id}','pending')">⏳ ממתין</button>`:''}
+          <button class="btn-xs warn" onclick="toggleSuspicious('${u.id}')">${u.suspicious?'✓ בטל חשוד':'⚠ חשוד'}</button>
+          <button class="btn-xs" onclick="toggleAdmin('${u.id}')">${u.role==='admin'?'👤 הסר מנהל':'👑 מנה מנהל'}</button>
+          <button class="btn-xs danger" onclick="deleteUser('${u.id}','${u.name.replace(/'/g,'')}')">🗑</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  async function setStatus(id,status){const r=await fetch(`/admin/api/users/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});const d=await r.json();if(d.success){toast('סטטוס עודכן');loadUsers();}else toast('שגיאה','error');}
+  async function toggleSuspicious(id){await fetch(`/admin/api/users/${id}/suspicious`,{method:'POST'});toast('עודכן');loadUsers();}
+  async function toggleAdmin(id){await fetch(`/admin/api/users/${id}/make-admin`,{method:'POST'});toast('תפקיד עודכן');loadUsers();}
+  async function deleteUser(id,name){if(!confirm(`למחוק את ${name}?`))return;await fetch(`/admin/api/users/${id}`,{method:'DELETE'});toast('משתמש נמחק');loadUsers();}
+
+  // ── PAYMENTS ──
+  async function loadPayments(){const res=await fetch('/admin/api/payments');allPayments=await res.json();renderPayments();}
+  function filterPayments(f,el){paymentFilter=f;document.querySelectorAll('#page-payments .filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderPayments();}
+  function renderPayments(){
+    const payments=allPayments.filter(p=>paymentFilter==='all'||p.status===paymentFilter);
+    const tbody=document.getElementById('paymentsBody');
+    if(!payments.length){tbody.innerHTML='<tr><td colspan="7" class="empty-state"><div class="empty-icon">💰</div><p>אין תשלומים</p></td></tr>';return;}
+    const sl={paid:'שולם',pending:'ממתין',unpaid:'לא שולם'};
+    tbody.innerHTML=payments.map(p=>`
+      <tr>
+        <td><strong>${p.userName}</strong><div style="font-size:12px;color:var(--muted)">${p.userEmail}</div></td>
+        <td>${p.productName}</td>
+        <td>₪${(p.amount||0).toFixed(2)}</td>
+        <td><span class="pill pill-${p.status==='paid'?'paid':p.status==='pending'?'pending':'unpaid'}">${sl[p.status]||p.status}</span></td>
+        <td style="color:var(--muted);font-size:13px">${new Date(p.createdAt).toLocaleDateString('he-IL')}</td>
+        <td><div class="select-group"><select onchange="updatePayment('${p.id}',this.value)">
+          <option value="pending" ${p.status==='pending'?'selected':''} data-lang="pending"></option>
+          <option value="paid" ${p.status==='paid'?'selected':''} data-lang="paid"></option>
+          <option value="unpaid" ${p.status==='unpaid'?'selected':''}>לא שולם</option>
+        </select></div></td>
+        <td><div class="actions">
+          <button class="btn-xs danger" onclick="deletePayment('${p.id}', false)">🗑 מחק</button>
+          <button class="btn-xs warn" onclick="deletePayment('${p.id}', true)">🗑 מחק + הסר גישה</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  async function updatePayment(id,status){const r=await fetch(`/admin/api/payments/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});const d=await r.json();if(d.success){toast('תשלום עודכן');loadPayments();}else toast('שגיאה','error');}
+  async function deletePayment(id, removeAccess=false){
+    const msg = removeAccess ? 'למחוק את התשלום וגם להסיר גישה למוצר?' : 'למחוק את רשומת התשלום בלבד?';
+    if(!confirm(msg)) return;
+    const r=await fetch(`/admin/api/payments/${id}?removeAccess=${removeAccess?'1':'0'}`,{method:'DELETE'});
+    const d=await r.json();
+    if(d.success){toast(removeAccess?'התשלום נמחק והגישה הוסרה':'התשלום נמחק');loadPayments();loadStats();}
+    else toast(d.message||'שגיאה במחיקה','error');
+  }
+
+  // ── PRODUCTS ──
+  async function loadProducts(){const res=await fetch('/admin/api/products');allProducts=await res.json();renderProducts();}
+  function renderProducts(){
+    const tbody=document.getElementById('productsBody');
+    if(!allProducts.length){tbody.innerHTML='<tr><td colspan="6" class="empty-state"><div class="empty-icon">📦</div><p>אין מוצרים</p></td></tr>';return;}
+    tbody.innerHTML=allProducts.map(p=>`
+      <tr>
+        <td><strong>${p.name}</strong><div class="desc-cell">${p.description||''}</div></td>
+        <td><span class="pill pill-user">${p.category}</span></td>
+        <td>₪${(p.price||0).toFixed(2)}</td>
+        <td style="color:var(--muted);font-size:13px">${p.fileSize||'—'}</td>
+        <td><span class="pill ${p.active?'pill-approved':'pill-blocked'}">${p.active?'פעיל':'לא פעיל'}</span></td>
+        <td><div class="actions">
+          <button class="btn-xs" onclick="toggleProduct('${p.id}',${!p.active})">${p.active?'השבת':'הפעל'}</button>
+          <button class="btn-xs danger" onclick="deleteProduct('${p.id}','${p.name.replace(/'/g,'')}')">🗑 מחק</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  document.getElementById('addProductForm').addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const res=await fetch('/admin/api/products',{method:'POST',body:new FormData(e.target)});
+    const d=await res.json();
+    if(d.success){toast('מוצר נוסף');e.target.reset();loadProducts();}else toast(d.message||'שגיאה','error');
+  });
+  async function toggleProduct(id,active){await fetch(`/admin/api/products/${id}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({active})});toast('מוצר עודכן');loadProducts();}
+  async function deleteProduct(id,name){if(!confirm(`למחוק את "${name}"?`))return;await fetch(`/admin/api/products/${id}`,{method:'DELETE'});toast('מוצר נמחק');loadProducts();}
+
+  // ── FINANCIAL REPORTS ──
+  async function loadFinancial(){
+    const res=await fetch('/admin/api/reports/financial');
+    const data=await res.json();
+    const s=data.summary;
+    document.getElementById('fin-revenue').textContent='₪'+s.totalRevenue.toFixed(2);
+    document.getElementById('fin-pending-rev').textContent='₪'+s.pendingRevenue.toFixed(2);
+    document.getElementById('fin-paid-count').textContent=s.paidCount;
+    document.getElementById('fin-pending-count').textContent=s.pendingCount;
+    document.getElementById('fin-unpaid-count').textContent=s.unpaidCount;
+    allFinancialRows=data.rows;
+    renderFinancial();
+  }
+  function filterFinancial(f,el){financialFilter=f;document.querySelectorAll('#page-financial .filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderFinancial();}
+  function renderFinancial(){
+    const rows=allFinancialRows.filter(r=>financialFilter==='all'||r.status===financialFilter);
+    const tbody=document.getElementById('financialBody');
+    if(!rows.length){tbody.innerHTML='<tr><td colspan="6" class="empty-state"><div class="empty-icon">📈</div><p>אין נתונים עדיין</p></td></tr>';return;}
+    const sl={paid:'שולם',pending:'ממתין',unpaid:'לא שולם'};
+    const sp={paid:'pill-paid',pending:'pill-pending',unpaid:'pill-unpaid'};
+    tbody.innerHTML=rows.map(r=>`
+      <tr>
+        <td><strong>${r.userName}</strong></td>
+        <td style="color:var(--muted);font-size:13px">${r.userEmail}</td>
+        <td>${r.productName}</td>
+        <td>₪${(r.amount||0).toFixed(2)}</td>
+        <td><span class="pill ${sp[r.status]||'pill-pending'}">${sl[r.status]||r.status}</span></td>
+        <td style="color:var(--muted);font-size:13px">${new Date(r.createdAt).toLocaleDateString('he-IL')}</td>
+      </tr>`).join('');
+  }
+  function exportFinancialCSV(){
+    const rows=allFinancialRows.filter(r=>financialFilter==='all'||r.status===financialFilter);
+    const sl={paid:'שולם',pending:'ממתין',unpaid:'לא שולם'};
+    const lines=[['משתמש','אימייל','מוצר','מחיר','סטטוס','תאריך'].join(',')];
+    rows.forEach(r=>lines.push([`"${r.userName}"`,`"${r.userEmail}"`,`"${r.productName}"`,(r.amount||0).toFixed(2),sl[r.status]||r.status,new Date(r.createdAt).toLocaleDateString('he-IL')].join(',')));
+    const blob=new Blob(['\uFEFF'+lines.join('\n')],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='financial-report.csv';a.click();URL.revokeObjectURL(url);
+  }
+
+  // ── USER REPORTS ──
+  async function loadReports(){
+    const res=await fetch('/admin/api/reports');
+    allReports=await res.json();
+    renderReports();
+    const nc=allReports.filter(r=>r.status==='new').length;
+    const rb=document.getElementById('reportsCount');
+    if(nc>0){rb.style.display='inline';rb.textContent=nc;}else rb.style.display='none';
+  }
+  function filterReports(f,el){reportsFilter=f;document.querySelectorAll('#page-userreports .filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderReports();}
+  function renderReports(){
+    const reports=allReports.filter(r=>reportsFilter==='all'||r.status===reportsFilter);
+    const tbody=document.getElementById('reportsBody');
+    if(!reports.length){tbody.innerHTML='<tr><td colspan="7" class="empty-state"><div class="empty-icon">🚩</div><p>אין דיווחים</p></td></tr>';return;}
+    const sl={new:'חדש',in_progress:'בטיפול',closed:'נסגר'};
+    tbody.innerHTML=reports.map(r=>`
+      <tr>
+        <td style="color:var(--muted);font-size:12px;white-space:nowrap">${new Date(r.createdAt).toLocaleString('he-IL')}</td>
+        <td><strong>${r.userName}</strong></td>
+        <td style="color:var(--muted);font-size:13px">${r.userEmail}</td>
+        <td><span class="pill pill-rtype">${r.typeLabel||r.type}</span></td>
+        <td><div class="desc-cell" title="${r.description}">${r.description}</div></td>
+        <td><span class="pill pill-${r.status}">${sl[r.status]||r.status}</span></td>
+        <td><div class="actions">
+          ${r.status!=='in_progress'?`<button class="btn-xs warn" onclick="setReportStatus('${r.id}','in_progress')">🔄 בטיפול</button>`:''}
+          ${r.status!=='closed'?`<button class="btn-xs" onclick="setReportStatus('${r.id}','closed')">✓ סגור</button>`:''}
+          <button class="btn-xs danger" onclick="deleteReport('${r.id}')">🗑</button>
+        </div></td>
+      </tr>`).join('');
+  }
+  async function setReportStatus(id,status){const r=await fetch(`/admin/api/reports/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});const d=await r.json();if(d.success){toast('דיווח עודכן');loadReports();}else toast('שגיאה','error');}
+  async function deleteReport(id){if(!confirm('למחוק דיווח זה?'))return;await fetch(`/admin/api/reports/${id}`,{method:'DELETE'});toast('דיווח נמחק');loadReports();}
+
+
+  // ── RIGHTS HOLDER REPORTS ──
+  async function loadRightsReports(){
+    const res=await fetch('/admin/api/rights-reports');
+    allRightsReports=await res.json();
+    renderRightsReports();
+  }
+  function filterRightsReports(f,el){
+    rightsFilter=f;
+    document.querySelectorAll('#page-rightsreports .filter-btn').forEach(b=>b.classList.remove('active'));
+    el.classList.add('active');
+    renderRightsReports();
+  }
+  function renderRightsReports(){
+    const rows=allRightsReports.filter(r=>rightsFilter==='all'||r.status===rightsFilter);
+    const tbody=document.getElementById('rightsReportsBody');
+    if(!rows.length){tbody.innerHTML='<tr><td colspan="9" class="empty-state"><div class="empty-icon">🏢</div><p>אין דיווחי חברות</p></td></tr>';return;}
+    const sl={new:'חדש',in_progress:'בטיפול',resolved:'טופל',rejected:'נדחה'};
+    tbody.innerHTML=rows.map(r=>{
+      const files=(r.proofFiles||[]).map(f=>`<a href="${f.url}" target="_blank" style="color:var(--accent)">📎 ${f.originalName}</a>`).join('<br>') || '—';
+      return `<tr>
+        <td style="color:var(--muted);font-size:13px">${new Date(r.createdAt).toLocaleDateString('he-IL')}</td>
+        <td><strong>${r.companyName||'—'}</strong><div class="desc-cell">${r.companyWebsite||r.officialDomain||''}</div></td>
+        <td>${r.representativeName||'—'}<div class="desc-cell">${r.role||''}</div></td>
+        <td style="color:var(--accent);font-size:13px">${r.businessEmail||'—'}</td>
+        <td>${r.productName||'—'}<div class="desc-cell">${r.rightType||''}</div></td>
+        <td>${r.productUrl?`<a href="${r.productUrl}" target="_blank" style="color:var(--accent)">פתח</a>`:'—'}</td>
+        <td class="proof-cell">${files}</td>
+        <td><span class="pill pill-${r.status==='resolved'?'resolved':r.status==='rejected'?'rejected':r.status==='in_progress'?'pending':'new'}">${sl[r.status]||r.status}</span></td>
+        <td><div class="actions">
+          <button class="btn-xs" onclick="updateRightsReport('${r.id}','in_progress')" data-lang="in_progress"></button>
+          <button class="btn-xs success" onclick="updateRightsReport('${r.id}','resolved')">טופל</button>
+          <button class="btn-xs danger" onclick="updateRightsReport('${r.id}','rejected')" data-lang="rejected"></button>
+          <button class="btn-xs danger" onclick="deleteRightsReport('${r.id}')">🗑 מחק</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+  }
+  async function updateRightsReport(id,status){
+    const r=await fetch(`/admin/api/rights-reports/${id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});
+    const d=await r.json();
+    if(d.success){toast('דיווח חברה עודכן');loadRightsReports();loadStats();}else toast(d.message||'שגיאה','error');
+  }
+  async function deleteRightsReport(id){
+    if(!confirm('למחוק את דיווח החברה?'))return;
+    const r=await fetch(`/admin/api/rights-reports/${id}`,{method:'DELETE'});
+    const d=await r.json();
+    if(d.success){toast('דיווח חברה נמחק');loadRightsReports();loadStats();}else toast(d.message||'שגיאה','error');
+  }
+
+  // ── LOGS ──
+  async function loadLogs(){const res=await fetch('/admin/api/logs');allLogs=await res.json();renderLogs();}
+  function filterLogs(f,el){logFilter=f;document.querySelectorAll('#page-logs .filter-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderLogs();}
+  function renderLogs(){
+    const logs=allLogs.filter(l=>logFilter==='all'||l.type===logFilter);
+    const icons={register:'🆕',login:'✅',login_fail:'❌',download:'⬇',blocked:'🚫',admin_update:'⚡',purchase:'💳',report:'🚩'};
+    const colors={register:'log-register',login:'log-login',login_fail:'log-login_fail',download:'log-download',blocked:'log-blocked',admin_update:'log-admin_update',purchase:'log-login',report:'log-report'};
+    document.getElementById('logsContainer').innerHTML=logs.length
+      ?logs.map(l=>`<div class="log-entry"><div class="log-icon">${icons[l.type]||'📝'}</div><div style="flex:1"><div class="log-type ${colors[l.type]||''}">${l.type.replace('_',' ')}</div><div class="log-details">${l.details}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">IP: ${l.ip}</div></div><div class="log-time">${new Date(l.timestamp).toLocaleString('he-IL')}</div></div>`).join('')
+      :'<div class="empty-state"><div class="empty-icon">📋</div><p>אין לוגים</p></div>';
+  }
+  async function clearLogs(){if(!confirm('למחוק את כל הלוגים?'))return;await fetch('/admin/api/logs',{method:'DELETE'});toast('לוגים נוקו');loadLogs();}
+
+  // ── DMCA ──────────────────────────────────────────────────────────────────
+  async function loadDmca() {
+    const res = await fetch('/admin/api/dmca');
+    allDmca = await res.json();
+    renderDmca();
+    loadSpamStatus();
+    // update badge
+    const nc = allDmca.filter(r => r.status === 'new').length;
+    const db = document.getElementById('dmcaCount');
+    if (nc > 0) { db.style.display = 'inline'; db.textContent = nc; } else db.style.display = 'none';
+  }
+
+  function filterDmca(f, el) {
+    dmcaFilter = f;
+    document.querySelectorAll('#page-dmca .filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    renderDmca();
+  }
+
+  function renderDmca() {
+    const rows  = allDmca.filter(r => dmcaFilter === 'all' || r.status === dmcaFilter);
+    const tbody = document.getElementById('dmcaBody');
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="empty-state"><div class="empty-icon">⚖</div><p>אין דיווחי DMCA</p></td></tr>';
+      return;
+    }
+    const sl = { new:'חדש', resolved:'טופל', rejected:'נדחה' };
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td style="color:var(--muted);font-size:12px;white-space:nowrap">${new Date(r.timestamp).toLocaleString('he-IL')}</td>
+        <td>
+          <div class="dmca-info">
+            <span class="dmca-company">${escHtml(r.company)}</span>
+            <span class="dmca-person">${escHtml(r.name)}</span>
+          </div>
+        </td>
+        <td><span class="dmca-email-cell">${escHtml(r.email)}</span></td>
+        <td><strong>${escHtml(r.product)}</strong></td>
+        <td>
+          <a href="${escHtml(r.link)}" target="_blank" rel="noopener noreferrer"
+             style="color:var(--accent);font-size:12px;text-decoration:none;max-width:140px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;"
+             title="${escHtml(r.link)}">🔗 ${escHtml(r.link.replace(/^https?:\/\//,''))}</a>
+        </td>
+        <td><div class="proof-cell" title="${escHtml(r.proof)}">${escHtml(r.proof)}</div></td>
+        <td>
+          <span class="pill pill-${r.status}">${sl[r.status] || r.status}</span>
+        </td>
+        <td>
+          <div class="actions">
+            ${r.status === 'new' ? `
+              <button class="btn-xs success" onclick="approveDmca('${r.id}','${escHtml(r.product).replace(/'/g,'')}')">✔ אשר והסר מוצר</button>
+              <button class="btn-xs danger"  onclick="rejectDmca('${r.id}')">✖ דחה</button>
+            ` : ''}
+            <button class="btn-xs danger" onclick="deleteDmca('${r.id}')">🗑</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function escHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  async function approveDmca(id, productName) {
+    if (!confirm(`לאשר דיווח DMCA זה?\n\nפעולה זו תסמן את הדיווח כ"טופל" ותמחק מוצר תואם ל-"${productName}" מהמערכת (אם קיים).\n\nהפעולה אינה ניתנת לביטול!`)) return;
+    const res  = await fetch(`/admin/api/dmca/${id}/approve`, { method: 'POST' });
+    const data = await res.json();
+    if (data.success) {
+      if (data.removedProduct) toast(`✔ דיווח אושר — מוצר "${data.removedProduct}" הוסר`);
+      else toast('✔ דיווח אושר — לא נמצא מוצר תואם');
+      loadDmca();
+    } else toast(data.message || 'שגיאה', 'error');
+  }
+
+  async function rejectDmca(id) {
+    if (!confirm('לדחות דיווח DMCA זה?')) return;
+    const res  = await fetch(`/admin/api/dmca/${id}/status`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'rejected' })
+    });
+    const data = await res.json();
+    if (data.success) { toast('דיווח נדחה'); loadDmca(); } else toast('שגיאה', 'error');
+  }
+
+  async function deleteDmca(id) {
+    if (!confirm('למחוק דיווח DMCA זה לצמיתות?')) return;
+    await fetch(`/admin/api/dmca/${id}`, { method: 'DELETE' });
+    toast('דיווח נמחק'); loadDmca();
+  }
+
+  // ── ANTI-SPAM STATUS ──────────────────────────────────────────────────────
+  async function loadSpamStatus() {
+    const res  = await fetch('/admin/api/dmca/spam-status');
+    const data = await res.json();
+    const { emailBlocks, ipBlocks } = data;
+    const container = document.getElementById('spamContent');
+
+    if (!emailBlocks.length && !ipBlocks.length) {
+      container.innerHTML = '<div class="spam-empty">✅ אין חסימות פעילות כרגע</div>';
+      return;
+    }
+
+    function fmtRemaining(ms) {
+      const m = Math.ceil(ms / 60000);
+      return m < 60 ? `${m} דק'` : `${Math.ceil(m/60)} שע'`;
+    }
+    function fmtTime(iso) { return new Date(iso).toLocaleString('he-IL'); }
+
+    const emailRows = emailBlocks.map(b => `
+      <div class="spam-item">
+        <span class="spam-badge-email">📧 אימייל</span>
+        <span class="spam-key">${b.email}</span>
+        <span class="spam-until">⏱ ${fmtRemaining(b.remainingMs)} | עד ${fmtTime(b.blockedUntil)}</span>
+        <button class="btn-xs success" onclick="unblockEmail('${b.email}')">🔓 בטל חסימה</button>
+      </div>`).join('');
+
+    const ipRows = ipBlocks.map(b => `
+      <div class="spam-item">
+        <span class="spam-badge-ip">🌐 IP</span>
+        <span class="spam-key">${b.ip}</span>
+        <span class="spam-until">⏱ ${fmtRemaining(b.remainingMs)} | עד ${fmtTime(b.blockedUntil)}</span>
+        <button class="btn-xs success" onclick="unblockIp('${b.ip}')">🔓 בטל חסימה</button>
+      </div>`).join('');
+
+    container.innerHTML = `<div class="spam-list">${emailRows}${ipRows}</div>`;
+  }
+
+  async function unblockEmail(email) {
+    if (!confirm(`לבטל את חסימת ה-DMCA לאימייל:\n${email}?`)) return;
+    const res  = await fetch('/admin/api/dmca/unblock-email', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const data = await res.json();
+    if (data.success) { toast(`חסימת ${email} בוטלה`); loadSpamStatus(); }
+    else toast('שגיאה', 'error');
+  }
+
+  async function unblockIp(ip) {
+    if (!confirm(`לבטל את חסימת ה-IP:\n${ip}?`)) return;
+    const res  = await fetch('/admin/api/dmca/unblock-ip', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ip })
+    });
+    const data = await res.json();
+    if (data.success) { toast(`חסימת IP ${ip} בוטלה`); loadSpamStatus(); }
+    else toast('שגיאה', 'error');
+  }
+
+  // Init
+  loadStats();
+</script>
+\n
+<script id="rights-report-button-text-fix">
+(function(){
+  function fixRightsButton(){
+    var links = document.querySelectorAll('a[href="/rights-holder-report"], .rights-report-public-link');
+    links.forEach(function(a){
+      a.classList.add('rights-report-public-link');
+      if(!a.textContent || !a.textContent.trim()){
+        a.textContent = 'דיווח בעל זכויות / חברה';
+      }
+      a.style.position = 'fixed';
+      a.style.left = '18px';
+      a.style.bottom = '18px';
+      a.style.zIndex = '99998';
+      a.style.width = 'auto';
+      a.style.minWidth = '210px';
+      a.style.height = 'auto';
+      a.style.minHeight = '44px';
+      a.style.borderRadius = '14px';
+      a.style.padding = '12px 18px';
+      a.style.whiteSpace = 'nowrap';
+      a.style.overflow = 'visible';
+      a.style.display = 'inline-flex';
+      a.style.alignItems = 'center';
+      a.style.justifyContent = 'center';
+    });
+  }
+  window.addEventListener('DOMContentLoaded', fixRightsButton);
+  setTimeout(fixRightsButton, 300);
+  setTimeout(fixRightsButton, 1000);
+})();
+</script>
+
+<script src="/js/admin-text-stabilizer.js"></script>
+<script src="/js/clean-full-language-switcher.js"></script>
+<script src="/js/admin-sidebar-force-english.js"></script>\n<script src="/js/product-logo-upload-safe.js"></script>\n<script src="/js/product-logo-menu-position-fix.js"></script>\n
+\n
+\n
+<script src="/js/global-site-text-cleanup-and-translation.js"></script>\n<script src="/js/icon-overflow-fix.js"></script>
+<script src="/js/admin-avatar-fix.js"></script>
+</body>
+</html>

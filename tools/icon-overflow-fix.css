@@ -1,0 +1,49 @@
+
+.table-row,
+.user-row,
+.payment-row,
+.product-row,
+.report-row,
+.log-row,
+.card,
+.panel,
+.sidebar,
+.main-content,
+.table-container,
+.dashboard-card,
+.activity-item {
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.table-row button,
+.table-row svg,
+.table-row img,
+.user-row button,
+.user-row svg,
+.user-row img,
+.payment-row button,
+.payment-row svg,
+.payment-row img,
+.product-row button,
+.product-row svg,
+.product-row img {
+    position: relative !important;
+    z-index: 1 !important;
+    max-width: 100% !important;
+}
+
+.floating-icon,
+.broken-icon,
+.absolute-icon,
+.debug-icon,
+.ghost-icon {
+    display: none !important;
+}
+
+svg,
+img,
+button i,
+.icon {
+    transform: none !important;
+}
